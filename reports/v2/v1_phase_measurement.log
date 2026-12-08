@@ -1,0 +1,6 @@
+Neuron cycles: 1
+Learning start cycles: 1
+STDP update cycles: 8
+Completion cycles: 1
+Total cycles: 11
+Output spikes: 01

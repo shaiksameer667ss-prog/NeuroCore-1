@@ -1,0 +1,274 @@
+
+========================================
+FILE: rtl\neurocore_8_shared.v
+========================================
+   3: module neurocore_8_shared (
+   9:     input wire step_start,
+  13:     output wire busy,
+  14:     output reg step_done,
+  16:     output wire [7:0] spikes,
+  20:     output wire [127:0] weights_flat
+  29:     localparam [2:0]
+  31:         ST_IDLE       = 3'd0,
+  33:         ST_NEURON     = 3'd1,
+  35:         ST_CAPTURE    = 3'd2,
+  37:         ST_WAIT_LEARN = 3'd3;
+  43:     assign busy = (state != ST_IDLE);
+  46:     wire neuron_step_enable;
+  48:     assign neuron_step_enable =
+  49:         (state == ST_NEURON);
+  52:     wire learning_start;
+  54:     assign learning_start =
+  55:         (state == ST_CAPTURE);
+  59:     // 2. STORED INPUTS AND PREVIOUS SPIKES
+  66:     reg [7:0] previous_spikes;
+  68:     reg [7:0] current_spikes_latched;
+  71:     // The shared learning engine updates the spike
+  77:     wire [7:0] learning_post_spikes;
+  79:     assign learning_post_spikes =
+  80:         {previous_spikes[0], previous_spikes[7:1]};
+ 112:     wire [127:0] neuron_inputs;
+ 120:             assign neuron_inputs[i*16 +: 16] =
+ 132:     // 4. EIGHT CLOCK-ENABLED NEURONS
+ 135:     wire signed [15:0] neuron_voltage [0:7];
+ 142:         for (n = 0; n < 8; n = n + 1) begin : NEURON_BANK
+ 144:             lif_neuron_ce #(
+ 154:                 .REFRACTORY_STEPS(2)
+ 156:             ) neuron_core (
+ 162:                 .step_enable(neuron_step_enable),
+ 165:                     $signed(neuron_inputs[n*16 +: 16])
+ 168:                 .voltage_q(neuron_voltage[n]),
+ 170:                 .spike(spikes[n])
+ 176:                 neuron_voltage[n];
+ 184:     // 5. CAPTURE CURRENT NEURON SPIKES
+ 188:     // neuron in the circular ring.
+ 198:             localparam integer SOURCE_INDEX = (r + 7) % 8;
+ 202:                 current_spikes_latched[SOURCE_INDEX]
+ 204:                 ? weights_flat[SOURCE_INDEX*16 +: 16]
+ 217:     wire learning_busy;
+ 219:     wire learning_done;
+ 224:         .SYNAPSE_COUNT(8),
+ 226:         .INITIAL_WEIGHT_Q(16'sd2867),
+ 236:         .MIN_WEIGHT_Q(16'sd0),
+ 238:         .MAX_WEIGHT_Q(16'sd4096)
+ 240:     ) learning_engine (
+ 246:         .start(learning_start),
+ 248:         .pre_spikes(previous_spikes),
+ 250:         .post_spikes(learning_post_spikes),
+ 252:         .busy(learning_busy),
+ 254:         .done(learning_done),
+ 256:         .weights_flat(weights_flat),
+ 258:         .pre_traces_flat(),
+ 260:         .post_traces_flat()
+ 269:     always @(posedge clk) begin
+ 273:             state <= ST_IDLE;
+ 279:             previous_spikes <= 8'd0;
+ 281:             current_spikes_latched <= 8'd0;
+ 283:             step_done <= 1'b0;
+ 290:             step_done <= 1'b0;
+ 300:                 ST_IDLE: begin
+ 302:                     if (step_start) begin
+ 307:                         state <= ST_NEURON;
+ 315:                 // UPDATE ALL EIGHT NEURONS ONCE
+ 318:                 ST_NEURON: begin
+ 320:                     state <= ST_CAPTURE;
+ 326:                 // CAPTURE THE NEW SPIKE VECTOR
+ 329:                 ST_CAPTURE: begin
+ 331:                     current_spikes_latched <= spikes;
+ 333:                     // The learning engine samples the OLD
+ 334:                     // previous_spikes value on this same edge.
+ 336:                     previous_spikes <= spikes;
+ 338:                     state <= ST_WAIT_LEARN;
+ 347:                 ST_WAIT_LEARN: begin
+ 349:                     if (learning_done) begin
+ 351:                         // The weights have now completed
+ 353:                         // spikes using the UPDATED weights.
+ 357:                         state <= ST_IDLE;
+ 359:                         step_done <= 1'b1;
+ 368:                     state <= ST_IDLE;
+ 379: endmodule
+
+========================================
+FILE: rtl\stdp_shared_engine.v
+========================================
+   3: module stdp_shared_engine #(
+   5:     parameter integer SYNAPSE_COUNT = 8,
+   7:     parameter signed [15:0] INITIAL_WEIGHT_Q = 16'sd2867,
+   9:     parameter signed [15:0] A_PLUS_Q = 16'sd205,
+  11:     parameter signed [15:0] A_MINUS_Q = 16'sd102,
+  13:     parameter signed [15:0] PRE_DECAY_Q = 16'sd3896,
+  15:     parameter signed [15:0] POST_DECAY_Q = 16'sd3896,
+  17:     parameter signed [15:0] MIN_WEIGHT_Q = 16'sd0,
+  19:     parameter signed [15:0] MAX_WEIGHT_Q = 16'sd4096
+  29:     // Spike vectors are captured when start is accepted.
+  30:     input wire [SYNAPSE_COUNT-1:0] pre_spikes,
+  31:     input wire [SYNAPSE_COUNT-1:0] post_spikes,
+  34:     output reg busy,
+  35:     output reg done,
+  38:     output wire [SYNAPSE_COUNT*16-1:0] weights_flat,
+  40:     output wire [SYNAPSE_COUNT*24-1:0] pre_traces_flat,
+  42:     output wire [SYNAPSE_COUNT*24-1:0] post_traces_flat
+  48:     // 1. SYNAPSE STATE MEMORY
+  51:     localparam integer INDEX_WIDTH =
+  52:         (SYNAPSE_COUNT <= 2)
+  54:         : $clog2(SYNAPSE_COUNT);
+  56:     reg signed [15:0] weight_mem [0:SYNAPSE_COUNT-1];
+  58:     reg signed [23:0] pre_trace_mem [0:SYNAPSE_COUNT-1];
+  60:     reg signed [23:0] post_trace_mem [0:SYNAPSE_COUNT-1];
+  64:     reg [SYNAPSE_COUNT-1:0] pre_latched;
+  66:     reg [SYNAPSE_COUNT-1:0] post_latched;
+  68:     // Index selects which synapse is currently being updated.
+  69:     reg [INDEX_WIDTH-1:0] index;
+ 174:     // 4. LEARNING RATE MULTIPLICATION
+ 177:     function signed [15:0] learning_mul;
+ 179:         input signed [15:0] learning_rate;
+ 192:             rate_ext = {{24{learning_rate[15]}}, learning_rate};
+ 195:             if (learning_rate == 16'sd205) begin
+ 207:             else if (learning_rate == 16'sd102) begin
+ 236:                 learning_mul = 16'sh7FFF;
+ 240:                 learning_mul = 16'sh8000;
+ 244:                 learning_mul = rounded[15:0];
+ 252:     // 5. WEIGHT CLIPPING
+ 255:     function signed [15:0] clip_weight;
+ 261:             if (candidate < MIN_WEIGHT_Q)
+ 263:                 clip_weight = MIN_WEIGHT_Q;
+ 265:             else if (candidate > MAX_WEIGHT_Q)
+ 267:                 clip_weight = MAX_WEIGHT_Q;
+ 271:                 clip_weight = candidate[15:0];
+ 282:     wire signed [23:0] selected_pre_trace;
+ 284:     wire signed [23:0] selected_post_trace;
+ 286:     wire signed [15:0] selected_weight;
+ 289:     assign selected_pre_trace =
+ 290:         pre_trace_mem[index];
+ 292:     assign selected_post_trace =
+ 293:         post_trace_mem[index];
+ 295:     assign selected_weight =
+ 296:         weight_mem[index];
+ 306:         qmul_trace(selected_pre_trace, PRE_DECAY_Q);
+ 309:         qmul_trace(selected_post_trace, POST_DECAY_Q);
+ 312:     // One shared pair of learning arithmetic units.
+ 319:         learning_mul(A_PLUS_Q, pre_decayed);
+ 322:         learning_mul(A_MINUS_Q, post_decayed);
+ 325:     // One shared weight update datapath.
+ 326:     reg signed [17:0] weight_candidate;
+ 329:     always @* begin
+ 331:         weight_candidate =
+ 332:             {{2{selected_weight[15]}}, selected_weight};
+ 334:         if (post_latched[index]) begin
+ 336:             weight_candidate =
+ 337:                 weight_candidate
+ 342:         if (pre_latched[index]) begin
+ 344:             weight_candidate =
+ 345:                 weight_candidate
+ 354:     wire signed [23:0] next_pre_trace;
+ 356:     wire signed [23:0] next_post_trace;
+ 359:     assign next_pre_trace =
+ 362:             pre_latched[index] ? 24'sd4096 : 24'sd0
+ 365:     assign next_post_trace =
+ 368:             post_latched[index] ? 24'sd4096 : 24'sd0
+ 380:         for (k = 0; k < SYNAPSE_COUNT; k = k + 1) begin : OUTPUT_PACK
+ 382:             assign weights_flat[k*16 +: 16] =
+ 383:                 weight_mem[k];
+ 385:             assign pre_traces_flat[k*24 +: 24] =
+ 386:                 pre_trace_mem[k];
+ 388:             assign post_traces_flat[k*24 +: 24] =
+ 389:                 post_trace_mem[k];
+ 397:     // 8. SHARED LEARNING SCHEDULER
+ 400:     always @(posedge clk) begin
+ 404:             busy <= 1'b0;
+ 406:             done <= 1'b0;
+ 408:             index <= 0;
+ 414:             // Initialize every synapse.
+ 417:                 reset_i < SYNAPSE_COUNT;
+ 421:                 weight_mem[reset_i] <= INITIAL_WEIGHT_Q;
+ 423:                 pre_trace_mem[reset_i] <= 24'sd0;
+ 425:                 post_trace_mem[reset_i] <= 24'sd0;
+ 434:             done <= 1'b0;
+ 441:             if (!busy) begin
+ 445:                     pre_latched <= pre_spikes;
+ 447:                     post_latched <= post_spikes;
+ 449:                     index <= 0;
+ 451:                     busy <= 1'b1;
+ 459:             // BUSY: PROCESS ONE SYNAPSE PER CLOCK
+ 464:                 weight_mem[index] <=
+ 465:                     clip_weight(weight_candidate);
+ 467:                 pre_trace_mem[index] <=
+ 468:                     next_pre_trace;
+ 470:                 post_trace_mem[index] <=
+ 471:                     next_post_trace;
+ 475:                 if (index == SYNAPSE_COUNT - 1) begin
+ 477:                     busy <= 1'b0;
+ 479:                     done <= 1'b1;
+ 481:                     index <= 0;
+ 487:                     index <= index + 1'b1;
+ 498: endmodule
+
+========================================
+FILE: rtl\lif_neuron_ce.v
+========================================
+   3: module lif_neuron_ce #(
+   5:     parameter signed [15:0] THRESHOLD_Q = 16'sd4096,
+   6:     parameter signed [15:0] LEAK_Q = 16'sd3686,
+   7:     parameter signed [15:0] REST_Q = 16'sd0,
+   8:     parameter signed [15:0] RESET_Q = 16'sd0,
+   9:     parameter integer REFRACTORY_STEPS = 2
+  15:     input wire step_enable,
+  20:     output reg spike
+  24:     localparam integer REFRACTORY_WIDTH =
+  25:         (REFRACTORY_STEPS < 1)
+  27:         : $clog2(REFRACTORY_STEPS + 1);
+  29:     reg [REFRACTORY_WIDTH-1:0] refractory_count;
+ 146:     // The neuron changes state only when step_enable is high.
+ 147:     // During shared STDP processing, all neuron state is held.
+ 149:     always @(posedge clk) begin
+ 155:             spike <= 1'b0;
+ 157:             refractory_count <= 0;
+ 161:         else if (step_enable) begin
+ 163:             spike <= 1'b0;
+ 165:             if (refractory_count != 0) begin
+ 167:                 refractory_count <= refractory_count - 1'b1;
+ 175:                 spike <= 1'b1;
+ 179:                 refractory_count <= REFRACTORY_STEPS;
+ 193: endmodule
+
+========================================
+FILE: testbench\neurocore_8_shared_tb.v
+========================================
+   3: module neurocore_8_shared_tb;
+  12:     reg step_start;
+  18:     wire [7:0] ref_spikes;
+  22:     wire [127:0] ref_weights;
+  26:     wire shared_busy;
+  28:     wire shared_done;
+  30:     wire [7:0] shared_spikes;
+  34:     wire [127:0] shared_weights;
+  73:         .spikes(ref_spikes),
+  77:         .weights_flat(ref_weights)
+  92:         .step_start(step_start),
+  96:         .busy(shared_busy),
+  98:         .step_done(shared_done),
+ 100:         .spikes(shared_spikes),
+ 104:         .weights_flat(shared_weights)
+ 119:             if (ref_spikes !== shared_spikes) begin
+ 122:                     "SPIKE MISMATCH at step %0d: ref=%h shared=%h",
+ 124:                     ref_spikes,
+ 125:                     shared_spikes
+ 145:             if (ref_weights !== shared_weights) begin
+ 148:                     "WEIGHT MISMATCH at step %0d",
+ 158:                 ref_spikes === shared_spikes &&
+ 160:                 ref_weights === shared_weights
+ 185:         step_start = 1'b0;
+ 198:         repeat (3) @(posedge clk);
+ 226:         $display("Reference: 8 parallel learning engines");
+ 228:         $display("Shared:    1 time-multiplexed learning engine");
+ 230:         $display("Neuron steps: 32");
+ 232:         $display("Comparison: spikes, voltage and synaptic weights");
+ 269:             step_start = 1'b1;
+ 283:             @(posedge clk);
+ 287:             step_start = 1'b0;
+ 291:             wait(shared_done === 1'b1);
+ 296:             if (shared_busy !== 1'b0) begin
+ 298:                 $display("BUSY ERROR at step %0d", step);
+ 336:             $display("All logical neuron states match.");
+ 338:             $display("All synaptic weights match.");
+ 363: endmodule
