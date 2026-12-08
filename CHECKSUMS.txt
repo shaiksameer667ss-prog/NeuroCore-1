@@ -1,0 +1,13 @@
+# NeuroCore-1 v1.0.0 artifact SHA-256 manifest
+# Annotated tag object: 8fe054dd5f1b35e1db2bb80e6e147ed5f71160fb
+# Frozen tag target commit: 69397107b3cecb9e810727fb459aef7cac0fcd79
+# Artifact generation branch commit: dfee48aee58bbd861951f3305cace1b1cd5501aa
+# RTL and scripts comparison against v1.0.0: identical
+# Hashes cover the complete files, not individual internal files.
+
+# Size: 16812957 bytes
+DDD05E964187F20C7A5F4ED83B01E0DF0D50FBE69354A861D37F247F3304350B  neurocore_8_shared_top.asc
+# Size: 11288713 bytes
+24641F8BEE92EEE3FC7DA029D11680F2626BD4D5ABFCD02171AB08CA5A2DF54E  neurocore_8_shared_top.json
+# Size: 9497140 bytes
+7CE66AA0643A9C574F1C37414903EE8C74BD8648D14050B1F55A81F0FD9AEC1C  NeuroCore1_baseline_2026-12-08_203116.zip
