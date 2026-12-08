@@ -1,0 +1,49 @@
+test_a_alone_does_not_activate_detector (test_competitive_learning.TestCompetitiveLearning.test_a_alone_does_not_activate_detector) ... ok
+test_ab_pattern_activates_ab_detector (test_competitive_learning.TestCompetitiveLearning.test_ab_pattern_activates_ab_detector) ... ok
+test_all_four_learning_weights_increase (test_competitive_learning.TestCompetitiveLearning.test_all_four_learning_weights_increase) ... ok
+test_b_alone_does_not_activate_detector (test_competitive_learning.TestCompetitiveLearning.test_b_alone_does_not_activate_detector) ... ok
+test_cd_pattern_activates_cd_detector (test_competitive_learning.TestCompetitiveLearning.test_cd_pattern_activates_cd_detector) ... ok
+test_inhibitory_weight_is_negative (test_competitive_learning.TestCompetitiveLearning.test_inhibitory_weight_is_negative) ... ok
+test_invalid_pattern_is_rejected (test_competitive_learning.TestCompetitiveLearning.test_invalid_pattern_is_rejected) ... ok
+test_lateral_inhibition_suppresses_competitor (test_competitive_learning.TestCompetitiveLearning.test_lateral_inhibition_suppresses_competitor) ... ok
+test_untrained_network_does_not_classify (test_competitive_learning.TestCompetitiveLearning.test_untrained_network_does_not_classify) ... ok
+test_conversion_precision (test_fixed_point.TestFixedPoint.test_conversion_precision) ... ok
+test_fixed_point_multiplication (test_fixed_point.TestFixedPoint.test_fixed_point_multiplication) ... ok
+test_fixed_point_refractory_period (test_fixed_point.TestFixedPoint.test_fixed_point_refractory_period) ... ok
+test_fixed_point_stdp_depression (test_fixed_point.TestFixedPoint.test_fixed_point_stdp_depression) ... ok
+test_fixed_point_stdp_potentiation (test_fixed_point.TestFixedPoint.test_fixed_point_stdp_potentiation) ... ok
+test_fixed_point_weight_clipping (test_fixed_point.TestFixedPoint.test_fixed_point_weight_clipping) ... ok
+test_fixed_stdp_matches_float_reference (test_fixed_point.TestFixedPoint.test_fixed_stdp_matches_float_reference) ... ok
+test_neuron_matches_float_reference (test_fixed_point.TestFixedPoint.test_neuron_matches_float_reference) ... ok
+test_signed_16bit_saturation (test_fixed_point.TestFixedPoint.test_signed_16bit_saturation) ... ok
+test_input_validation (test_neurocore.TestNeuroCore.test_input_validation) ... ok
+test_membrane_leak (test_neurocore.TestNeuroCore.test_membrane_leak) ... ok
+test_network_propagation (test_neurocore.TestNeuroCore.test_network_propagation) ... ok
+test_refractory_period (test_neurocore.TestNeuroCore.test_refractory_period) ... ok
+test_stdp_depression (test_neurocore.TestNeuroCore.test_stdp_depression) ... ok
+test_stdp_potentiation (test_neurocore.TestNeuroCore.test_stdp_potentiation) ... ok
+test_threshold_and_reset (test_neurocore.TestNeuroCore.test_threshold_and_reset) ... ok
+test_weight_limit (test_neurocore.TestNeuroCore.test_weight_limit) ... ok
+test_a_alone_does_not_activate_detector (test_pattern_learning.TestPatternLearning.test_a_alone_does_not_activate_detector) ... ok
+test_b_alone_does_not_activate_detector (test_pattern_learning.TestPatternLearning.test_b_alone_does_not_activate_detector) ... ok
+test_learning_progresses_over_trials (test_pattern_learning.TestPatternLearning.test_learning_progresses_over_trials) ... ok
+test_trained_network_recognizes_full_pattern (test_pattern_learning.TestPatternLearning.test_trained_network_recognizes_full_pattern) ... ok
+test_training_strengthens_both_connections (test_pattern_learning.TestPatternLearning.test_training_strengthens_both_connections) ... ok
+test_untrained_network_needs_teacher (test_pattern_learning.TestPatternLearning.test_untrained_network_needs_teacher) ... ok
+test_100_neuron_network (test_scaling.TestNetworkScaling.test_100_neuron_network) ... ok
+test_first_spike_propagates (test_scaling.TestNetworkScaling.test_first_spike_propagates) ... ok
+test_five_connection_fanout (test_scaling.TestNetworkScaling.test_five_connection_fanout) ... ok
+test_invalid_fanout (test_scaling.TestNetworkScaling.test_invalid_fanout) ... ok
+test_invalid_network_size (test_scaling.TestNetworkScaling.test_invalid_network_size) ... ok
+test_multiple_network_sizes (test_scaling.TestNetworkScaling.test_multiple_network_sizes) ... ok
+test_weights_remain_in_valid_range (test_scaling.TestNetworkScaling.test_weights_remain_in_valid_range) ... ok
+test_depression_decays_with_time (test_stdp_timing.TestSTDPWindow.test_depression_decays_with_time) ... ok
+test_post_before_pre_weakens (test_stdp_timing.TestSTDPWindow.test_post_before_pre_weakens) ... ok
+test_potentiation_decays_with_time (test_stdp_timing.TestSTDPWindow.test_potentiation_decays_with_time) ... ok
+test_pre_before_post_strengthens (test_stdp_timing.TestSTDPWindow.test_pre_before_post_strengthens) ... ok
+test_simultaneous_spikes_do_not_change_weight (test_stdp_timing.TestSTDPWindow.test_simultaneous_spikes_do_not_change_weight) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.061s
+
+OK

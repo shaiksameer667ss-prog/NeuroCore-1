@@ -1,0 +1,26 @@
+VCD info: dumpfile build/stdp_synapse.vcd opened for output.
+
+==============================================
+ NEUROCORE-1 DIGITAL STDP SYNAPSE TEST
+==============================================
+
+RESULTS
+----------------------------------------------
+Potentiation weight: 2243
+Depression weight:   1951
+Simultaneous weight: 2048
+Clipped weight:      4096
+PASS: Potentiation
+PASS: Depression
+PASS: Simultaneous spikes
+PASS: Weight clipping
+PASS: Potentiation trace updates
+PASS: Depression trace updates
+
+==============================================
+ TOTAL ERRORS: 0
+==============================================
+
+STDP HARDWARE SIMULATION: PASS
+Digital synapse verified.
+C:\Users\Shahid\NeuroCore-1-repro\testbench\stdp_synapse_tb.v:410: $finish called at 36000 (1ps)

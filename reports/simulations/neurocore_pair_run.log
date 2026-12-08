@@ -1,0 +1,28 @@
+VCD info: dumpfile build/neurocore_pair.vcd opened for output.
+
+================================================
+       NEUROCORE-1 INTEGRATED HARDWARE
+================================================
+
+Step | A spike | B spike | A voltage | B voltage | Weight
+---------------------------------------------------------
+  1  |    1    |    0    |        0 |        0 | 2867
+PASS: Neuron A generated a spike.
+PASS: Event routing delay is correct.
+  2  |    0    |    1    |        0 |        0 | 2867
+PASS: Neuron B received and fired from the event.
+PASS: Initial connection weight is correct.
+  3  |    0    |    0    |        0 |        0 | 3062
+PASS: STDP strengthened the connection.
+PASS: Synaptic traces updated correctly.
+
+================================================
+INITIAL WEIGHT: 2867
+FINAL WEIGHT:   3062
+TOTAL ERRORS:   0
+================================================
+
+INTEGRATED NEUROCORE HARDWARE: PASS
+Neuron A -> Synapse -> Neuron B verified.
+STDP learning successfully integrated.
+C:\Users\Shahid\NeuroCore-1-repro\testbench\neurocore_pair_tb.v:304: $finish called at 56000 (1ps)

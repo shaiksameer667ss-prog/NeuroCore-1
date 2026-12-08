@@ -1,0 +1,3 @@
+NETWORK STEP LATENCY: 11 cycles
+SPIKE OUTPUT: 01
+C:\Users\Shahid\NeuroCore-1-repro\testbench_v2\neurocore_latency_tb.v:59: $finish called at 160000 (1ps)

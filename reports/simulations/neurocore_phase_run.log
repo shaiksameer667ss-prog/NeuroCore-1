@@ -1,0 +1,7 @@
+Neuron cycles: 1
+Learning start cycles: 1
+STDP update cycles: 8
+Completion cycles: 1
+Total cycles: 11
+Output spikes: 01
+C:\Users\Shahid\NeuroCore-1-repro\testbench_v2\neurocore_phase_tb.v:82: $finish called at 156000 (1ps)

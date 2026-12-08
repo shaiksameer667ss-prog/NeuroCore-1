@@ -1,0 +1,27 @@
+VCD info: dumpfile build/lif_neuron.vcd opened for output.
+
+==============================================
+ NEUROCORE-1 HARDWARE NEURON TEST
+ Q3.12 FIXED-POINT
+==============================================
+
+Step | Input Q12 | Voltage Q12 | Spike
+----------------------------------------------
+   1 |     1638 |     1638 | 0
+   2 |     1638 |     3112 | 0
+   3 |     1638 |        0 | 1
+   4 |        0 |        0 | 0
+   5 |        0 |        0 | 0
+   6 |        0 |        0 | 0
+   7 |     1638 |     1638 | 0
+   8 |     1638 |     3112 | 0
+   9 |     1638 |        0 | 1
+
+==============================================
+ SPIKE COUNT: 2
+ ERRORS: 0
+==============================================
+
+HARDWARE SIMULATION: PASS
+NeuroCore-1 first neuron verified.
+C:\Users\Shahid\NeuroCore-1-repro\testbench\lif_neuron_tb.v:188: $finish called at 116000 (1ps)

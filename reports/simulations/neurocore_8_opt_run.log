@@ -1,0 +1,51 @@
+VCD info: dumpfile build/neurocore_8_opt.vcd opened for output.
+
+======================================================
+        NEUROCORE-1 EIGHT-NEURON HARDWARE
+======================================================
+
+Step | Spike vector | Weight 0
+--------------------------------
+   0 | 01 | 2867
+PASS: Spike pattern at step 0
+   1 | 02 | 2867
+PASS: Spike pattern at step 1
+   2 | 04 | 3062
+PASS: Spike pattern at step 2
+   3 | 08 | 3062
+PASS: Spike pattern at step 3
+   4 | 10 | 3062
+PASS: Spike pattern at step 4
+   5 | 20 | 3062
+PASS: Spike pattern at step 5
+   6 | 40 | 3062
+PASS: Spike pattern at step 6
+   7 | 80 | 3062
+PASS: Spike pattern at step 7
+   8 | 01 | 3062
+PASS: Spike pattern at step 8
+   9 | 02 | 2990
+PASS: Spike pattern at step 9
+
+SYNAPTIC LEARNING RESULTS
+--------------------------------
+Synapse 0: weight = 2990
+Synapse 1: weight = 3062
+Synapse 2: weight = 3062
+Synapse 3: weight = 3062
+Synapse 4: weight = 3062
+Synapse 5: weight = 3062
+Synapse 6: weight = 3062
+Synapse 7: weight = 2990
+PASS: Final ring connection learned.
+PASS: First ring connection learning.
+
+======================================================
+TOTAL ERRORS: 0
+======================================================
+
+EIGHT-NEURON HARDWARE: PASS
+All eight neurons generated the expected spikes.
+Circular event routing verified.
+All eight synapses demonstrated learning.
+C:\Users\Shahid\NeuroCore-1-repro\testbench\neurocore_8_opt_tb.v:339: $finish called at 126000 (1ps)

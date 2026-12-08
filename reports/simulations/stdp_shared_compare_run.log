@@ -1,0 +1,31 @@
+VCD info: dumpfile build/shared_engine_equivalence.vcd opened for output.
+
+======================================================
+ NEUROCORE-1 SHARED STDP EQUIVALENCE TEST
+======================================================
+
+Parallel architecture: 8 learning engines
+Shared architecture:   1 learning engine
+Logical updates:       256
+
+Starting equivalence comparison...
+Completed logical update 1 / 256
+Completed logical update 33 / 256
+Completed logical update 65 / 256
+Completed logical update 97 / 256
+Completed logical update 129 / 256
+Completed logical update 161 / 256
+Completed logical update 193 / 256
+Completed logical update 225 / 256
+
+======================================================
+LOGICAL UPDATES: 256
+STATE MISMATCHES: 0
+======================================================
+
+SHARED STDP EXACT EQUIVALENCE: PASS
+All weights match.
+All pre-traces match.
+All post-traces match.
+Shared engine verified.
+C:\Users\Shahid\NeuroCore-1-repro\testbench\stdp_shared_compare_tb.v:373: $finish called at 23076000 (1ps)

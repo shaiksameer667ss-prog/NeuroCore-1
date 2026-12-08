@@ -1,0 +1,54 @@
+VCD info: dumpfile build/neurocore_8_shared.vcd opened for output.
+
+======================================================
+ NEUROCORE-1 v1.3 FULL NETWORK EQUIVALENCE
+======================================================
+
+Reference: 8 parallel learning engines
+Shared:    1 time-multiplexed learning engine
+Neuron steps: 32
+Comparison: spikes, voltage and synaptic weights
+
+PASS: Logical network step 0
+PASS: Logical network step 1
+PASS: Logical network step 2
+PASS: Logical network step 3
+PASS: Logical network step 4
+PASS: Logical network step 5
+PASS: Logical network step 6
+PASS: Logical network step 7
+PASS: Logical network step 8
+PASS: Logical network step 9
+PASS: Logical network step 10
+PASS: Logical network step 11
+PASS: Logical network step 12
+PASS: Logical network step 13
+PASS: Logical network step 14
+PASS: Logical network step 15
+PASS: Logical network step 16
+PASS: Logical network step 17
+PASS: Logical network step 18
+PASS: Logical network step 19
+PASS: Logical network step 20
+PASS: Logical network step 21
+PASS: Logical network step 22
+PASS: Logical network step 23
+PASS: Logical network step 24
+PASS: Logical network step 25
+PASS: Logical network step 26
+PASS: Logical network step 27
+PASS: Logical network step 28
+PASS: Logical network step 29
+PASS: Logical network step 30
+PASS: Logical network step 31
+
+======================================================
+LOGICAL STEPS: 32
+TOTAL ERRORS: 0
+======================================================
+
+FULL NETWORK EQUIVALENCE: PASS
+Shared and parallel networks match.
+All logical neuron states match.
+All synaptic weights match.
+C:\Users\Shahid\NeuroCore-1-repro\testbench\neurocore_8_shared_tb.v:340: $finish called at 3876000 (1ps)

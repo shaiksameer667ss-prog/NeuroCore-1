@@ -1,0 +1,18 @@
+VCD info: dumpfile build/stdp_synapse_compare.vcd opened for output.
+
+==============================================
+ REFERENCE VS OPTIMISED STDP
+==============================================
+Cycle 0: weight=2048
+Cycle 32: weight=3449
+Cycle 64: weight=3316
+Cycle 96: weight=3291
+Cycle 128: weight=3286
+Cycle 160: weight=3286
+Cycle 192: weight=3284
+Cycle 224: weight=3283
+
+Cycles tested: 256
+State mismatches: 0
+EXACT EQUIVALENCE: PASS
+C:\Users\Shahid\NeuroCore-1-repro\testbench\stdp_synapse_compare_tb.v:141: $finish called at 2586000 (1ps)
