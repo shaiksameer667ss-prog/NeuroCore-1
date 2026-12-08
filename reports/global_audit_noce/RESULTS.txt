@@ -1,0 +1,41 @@
+﻿# NeuroCore-1 Global Buffer Optimization
+
+Date: 2026-12-08
+Target: iCE40HX8K-CT256
+
+## Experiment
+nextpnr option: --no-promote-ce
+RTL changes: None
+Yosys input JSON: Original ABC9 synthesis output
+
+## Results
+
+| Metric | Default | No Promote CE |
+|---|---:|---:|
+| Global buffers | 8/8 | 5/8 |
+| Logic cells | 5623 | 5623 |
+| Logic utilization | 73% | 73% |
+| Final reported Fmax | 20.12 MHz | 20.50 MHz |
+| 12 MHz timing | PASS | PASS |
+
+## Remaining global buffers
+
+1. Main clock
+2. External reset
+3. Learning-engine reset-like control 1
+4. Learning-engine reset-like control 2
+5. Learning-engine reset-like control 3
+
+Three clock-enable promotions were eliminated.
+
+## Limitations
+
+- No board-specific PCF supplied.
+- I/O placement remains unconstrained.
+- No physical FPGA validation performed.
+- This is an implementation experiment, not a new frozen baseline.
+
+## Decision
+
+Retain --no-promote-ce as the preferred board implementation candidate.
+Require board-constrained placement and routing before adoption.
