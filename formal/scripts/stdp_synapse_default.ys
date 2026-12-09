@@ -1,0 +1,9 @@
+read_verilog -formal formal/sources/stdp_synapse.v formal/sources/stdp_synapse_opt.v
+proc
+memory
+opt
+equiv_make stdp_synapse stdp_synapse_opt equiv
+prep -top equiv
+equiv_simple -seq 1
+equiv_induct -seq 8
+equiv_status -assert

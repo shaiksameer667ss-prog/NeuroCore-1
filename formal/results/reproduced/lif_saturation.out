@@ -1,0 +1,892 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+211 (git sha1 bc7e35f27, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `formal/scripts/lif_saturation.ys' --
+
+1. Executing Verilog-2005 frontend: formal/sources/lif_neuron_ce_roundopt.v
+Parsing formal Verilog input from `formal/sources/lif_neuron_ce_roundopt.v' to AST representation.
+Generating RTLIL representation for module `\lif_neuron_ce_roundopt'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: formal/sources/lif_neuron_ce_satopt.v
+Parsing formal Verilog input from `formal/sources/lif_neuron_ce_satopt.v' to AST representation.
+Generating RTLIL representation for module `\lif_neuron_ce_satopt'.
+Successfully finished Verilog frontend.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $formal/sources/lif_neuron_ce_satopt.v:111$proc$109 in module lif_neuron_ce_satopt.
+Marked 1 switch rules as full_case in process $formal/sources/lif_neuron_ce_satopt.v:108$proc$97 in module lif_neuron_ce_satopt.
+Marked 2 switch rules as full_case in process $formal/sources/lif_neuron_ce_satopt.v:105$proc$83 in module lif_neuron_ce_satopt.
+Marked 1 switch rules as full_case in process $formal/sources/lif_neuron_ce_satopt.v:102$proc$72 in module lif_neuron_ce_satopt.
+Marked 3 switch rules as full_case in process $formal/sources/lif_neuron_ce_satopt.v:117$proc$67 in module lif_neuron_ce_satopt.
+Marked 2 switch rules as full_case in process $formal/sources/lif_neuron_ce_roundopt.v:135$proc$49 in module lif_neuron_ce_roundopt.
+Marked 2 switch rules as full_case in process $formal/sources/lif_neuron_ce_roundopt.v:132$proc$38 in module lif_neuron_ce_roundopt.
+Marked 2 switch rules as full_case in process $formal/sources/lif_neuron_ce_roundopt.v:129$proc$24 in module lif_neuron_ce_roundopt.
+Marked 2 switch rules as full_case in process $formal/sources/lif_neuron_ce_roundopt.v:126$proc$14 in module lif_neuron_ce_roundopt.
+Marked 3 switch rules as full_case in process $formal/sources/lif_neuron_ce_roundopt.v:141$proc$9 in module lif_neuron_ce_roundopt.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 36 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~21 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:111$proc$109'.
+     1/1: $1\sat_add16$func$formal/sources/lif_neuron_ce_satopt.v:111$66.$result[15:0]$118
+Creating decoders for process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:108$proc$97'.
+     1/1: $1\sat_add16$func$formal/sources/lif_neuron_ce_satopt.v:108$65.$result[15:0]$107
+Creating decoders for process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:105$proc$83'.
+     1/2: $2\qmul16$func$formal/sources/lif_neuron_ce_satopt.v:105$64.$result[15:0]$96
+     2/2: $1\qmul16$func$formal/sources/lif_neuron_ce_satopt.v:105$64.$result[15:0]$94
+Creating decoders for process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:102$proc$72'.
+     1/1: $1\sat_sub16$func$formal/sources/lif_neuron_ce_satopt.v:102$63.$result[15:0]$81
+Creating decoders for process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:117$proc$67'.
+     1/3: $0\refractory_count[1:0]
+     2/3: $0\spike[0:0]
+     3/3: $0\voltage_q[15:0]
+Creating decoders for process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:135$proc$49'.
+     1/2: $2\sat_add16$func$formal/sources/lif_neuron_ce_roundopt.v:135$8.$result[15:0]$58
+     2/2: $1\sat_add16$func$formal/sources/lif_neuron_ce_roundopt.v:135$8.$result[15:0]$56
+Creating decoders for process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:132$proc$38'.
+     1/2: $2\sat_add16$func$formal/sources/lif_neuron_ce_roundopt.v:132$7.$result[15:0]$48
+     2/2: $1\sat_add16$func$formal/sources/lif_neuron_ce_roundopt.v:132$7.$result[15:0]$46
+Creating decoders for process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:129$proc$24'.
+     1/2: $2\qmul16$func$formal/sources/lif_neuron_ce_roundopt.v:129$6.$result[15:0]$37
+     2/2: $1\qmul16$func$formal/sources/lif_neuron_ce_roundopt.v:129$6.$result[15:0]$35
+Creating decoders for process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:126$proc$14'.
+     1/2: $2\sat_sub16$func$formal/sources/lif_neuron_ce_roundopt.v:126$5.$result[15:0]$23
+     2/2: $1\sat_sub16$func$formal/sources/lif_neuron_ce_roundopt.v:126$5.$result[15:0]$21
+Creating decoders for process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:141$proc$9'.
+     1/3: $0\refractory_count[1:0]
+     2/3: $0\spike[0:0]
+     3/3: $0\voltage_q[15:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\lif_neuron_ce_satopt.\sat_add16$func$formal/sources/lif_neuron_ce_satopt.v:111$62.$result' from process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:111$proc$109'.
+No latch inferred for signal `\lif_neuron_ce_satopt.\sat_add16$func$formal/sources/lif_neuron_ce_satopt.v:108$61.$result' from process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:108$proc$97'.
+No latch inferred for signal `\lif_neuron_ce_satopt.\qmul16$func$formal/sources/lif_neuron_ce_satopt.v:105$60.$result' from process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:105$proc$83'.
+No latch inferred for signal `\lif_neuron_ce_satopt.\sat_sub16$func$formal/sources/lif_neuron_ce_satopt.v:102$59.$result' from process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:102$proc$72'.
+No latch inferred for signal `\lif_neuron_ce_roundopt.\sat_add16$func$formal/sources/lif_neuron_ce_roundopt.v:135$4.$result' from process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:135$proc$49'.
+No latch inferred for signal `\lif_neuron_ce_roundopt.\sat_add16$func$formal/sources/lif_neuron_ce_roundopt.v:132$3.$result' from process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:132$proc$38'.
+No latch inferred for signal `\lif_neuron_ce_roundopt.\qmul16$func$formal/sources/lif_neuron_ce_roundopt.v:129$2.$result' from process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:129$proc$24'.
+No latch inferred for signal `\lif_neuron_ce_roundopt.\sat_sub16$func$formal/sources/lif_neuron_ce_roundopt.v:126$1.$result' from process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:126$proc$14'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\lif_neuron_ce_satopt.\voltage_q' using process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:117$proc$67'.
+  created $dff cell `$procdff$239' with positive edge clock.
+Creating register for signal `\lif_neuron_ce_satopt.\spike' using process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:117$proc$67'.
+  created $dff cell `$procdff$240' with positive edge clock.
+Creating register for signal `\lif_neuron_ce_satopt.\refractory_count' using process `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:117$proc$67'.
+  created $dff cell `$procdff$241' with positive edge clock.
+Creating register for signal `\lif_neuron_ce_roundopt.\voltage_q' using process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:141$proc$9'.
+  created $dff cell `$procdff$242' with positive edge clock.
+Creating register for signal `\lif_neuron_ce_roundopt.\spike' using process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:141$proc$9'.
+  created $dff cell `$procdff$243' with positive edge clock.
+Creating register for signal `\lif_neuron_ce_roundopt.\refractory_count' using process `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:141$proc$9'.
+  created $dff cell `$procdff$244' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:111$proc$109'.
+Removing empty process `lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:111$proc$109'.
+Found and cleaned up 1 empty switch in `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:108$proc$97'.
+Removing empty process `lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:108$proc$97'.
+Found and cleaned up 2 empty switches in `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:105$proc$83'.
+Removing empty process `lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:105$proc$83'.
+Found and cleaned up 1 empty switch in `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:102$proc$72'.
+Removing empty process `lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:102$proc$72'.
+Found and cleaned up 4 empty switches in `\lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:117$proc$67'.
+Removing empty process `lif_neuron_ce_satopt.$formal/sources/lif_neuron_ce_satopt.v:117$proc$67'.
+Found and cleaned up 2 empty switches in `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:135$proc$49'.
+Removing empty process `lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:135$proc$49'.
+Found and cleaned up 2 empty switches in `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:132$proc$38'.
+Removing empty process `lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:132$proc$38'.
+Found and cleaned up 2 empty switches in `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:129$proc$24'.
+Removing empty process `lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:129$proc$24'.
+Found and cleaned up 2 empty switches in `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:126$proc$14'.
+Removing empty process `lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:126$proc$14'.
+Found and cleaned up 4 empty switches in `\lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:141$proc$9'.
+Removing empty process `lif_neuron_ce_roundopt.$formal/sources/lif_neuron_ce_roundopt.v:141$proc$9'.
+Cleaned up 21 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lif_neuron_ce_satopt.
+<suppressed ~8 debug messages>
+Optimizing module lif_neuron_ce_roundopt.
+<suppressed ~5 debug messages>
+
+4. Executing MEMORY pass.
+
+4.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lif_neuron_ce_satopt..
+Finding unused cells or wires in module \lif_neuron_ce_roundopt..
+Removed 2 unused cells and 125 unused wires.
+<suppressed ~4 debug messages>
+
+4.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lif_neuron_ce_satopt..
+Finding unused cells or wires in module \lif_neuron_ce_roundopt..
+
+4.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lif_neuron_ce_satopt.
+<suppressed ~3 debug messages>
+Optimizing module lif_neuron_ce_roundopt.
+<suppressed ~3 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lif_neuron_ce_satopt'.
+Computing hashes of 41 cells of `\lif_neuron_ce_satopt'.
+Finding duplicate cells in `\lif_neuron_ce_satopt'.
+Finding identical cells in module `\lif_neuron_ce_roundopt'.
+Computing hashes of 44 cells of `\lif_neuron_ce_roundopt'.
+Finding duplicate cells in `\lif_neuron_ce_roundopt'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lif_neuron_ce_satopt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$129.
+Running muxtree optimizer on module \lif_neuron_ce_roundopt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$201.
+    dead port 1/2 on $mux $procmux$192.
+    dead port 1/2 on $mux $procmux$183.
+    dead port 1/2 on $mux $procmux$174.
+Removed 5 multiplexer ports.
+<suppressed ~60 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lif_neuron_ce_satopt.
+  Optimizing cells in module \lif_neuron_ce_roundopt.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lif_neuron_ce_satopt'.
+Computing hashes of 40 cells of `\lif_neuron_ce_satopt'.
+Finding duplicate cells in `\lif_neuron_ce_satopt'.
+Finding identical cells in module `\lif_neuron_ce_roundopt'.
+Computing hashes of 40 cells of `\lif_neuron_ce_roundopt'.
+Finding duplicate cells in `\lif_neuron_ce_roundopt'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$241 ($dff) from module lif_neuron_ce_satopt (D = $procmux$143_Y, Q = \refractory_count, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$245 ($sdff) from module lif_neuron_ce_satopt (D = $procmux$141_Y, Q = \refractory_count).
+Adding SRST signal on $procdff$240 ($dff) from module lif_neuron_ce_satopt (D = $procmux$154_Y, Q = \spike, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$251 ($sdff) from module lif_neuron_ce_satopt (D = $procmux$152_Y, Q = \spike).
+Adding SRST signal on $procdff$239 ($dff) from module lif_neuron_ce_satopt (D = $procmux$165_Y, Q = \voltage_q, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$253 ($sdff) from module lif_neuron_ce_satopt (D = $procmux$163_Y, Q = \voltage_q).
+Adding SRST signal on $procdff$243 ($dff) from module lif_neuron_ce_roundopt (D = $procmux$223_Y, Q = \spike, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$255 ($sdff) from module lif_neuron_ce_roundopt (D = $procmux$221_Y, Q = \spike).
+Adding SRST signal on $procdff$244 ($dff) from module lif_neuron_ce_roundopt (D = $procmux$212_Y, Q = \refractory_count, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$257 ($sdff) from module lif_neuron_ce_roundopt (D = $procmux$210_Y, Q = \refractory_count).
+Adding SRST signal on $procdff$242 ($dff) from module lif_neuron_ce_roundopt (D = $procmux$234_Y, Q = \voltage_q, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$263 ($sdff) from module lif_neuron_ce_roundopt (D = $procmux$232_Y, Q = \voltage_q).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lif_neuron_ce_satopt..
+Finding unused cells or wires in module \lif_neuron_ce_roundopt..
+Removed 12 unused cells and 21 unused wires.
+<suppressed ~18 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lif_neuron_ce_satopt.
+<suppressed ~6 debug messages>
+Optimizing module lif_neuron_ce_roundopt.
+<suppressed ~1 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lif_neuron_ce_satopt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \lif_neuron_ce_roundopt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lif_neuron_ce_satopt.
+  Optimizing cells in module \lif_neuron_ce_roundopt.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lif_neuron_ce_satopt'.
+Computing hashes of 29 cells of `\lif_neuron_ce_satopt'.
+Finding duplicate cells in `\lif_neuron_ce_satopt'.
+Finding identical cells in module `\lif_neuron_ce_roundopt'.
+Computing hashes of 34 cells of `\lif_neuron_ce_roundopt'.
+Finding duplicate cells in `\lif_neuron_ce_roundopt'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lif_neuron_ce_satopt..
+Finding unused cells or wires in module \lif_neuron_ce_roundopt..
+Removed 2 unused cells and 5 unused wires.
+<suppressed ~3 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lif_neuron_ce_satopt.
+Optimizing module lif_neuron_ce_roundopt.
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lif_neuron_ce_satopt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \lif_neuron_ce_roundopt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lif_neuron_ce_satopt.
+  Optimizing cells in module \lif_neuron_ce_roundopt.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lif_neuron_ce_satopt'.
+Computing hashes of 27 cells of `\lif_neuron_ce_satopt'.
+Finding duplicate cells in `\lif_neuron_ce_satopt'.
+Finding identical cells in module `\lif_neuron_ce_roundopt'.
+Computing hashes of 34 cells of `\lif_neuron_ce_roundopt'.
+Finding duplicate cells in `\lif_neuron_ce_roundopt'.
+Removed a total of 0 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lif_neuron_ce_satopt..
+Finding unused cells or wires in module \lif_neuron_ce_roundopt..
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lif_neuron_ce_satopt.
+Optimizing module lif_neuron_ce_roundopt.
+
+5.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: clk_gold (\clk_gold), clk_gate (\clk_gate) -> clk
+Presumably equivalent wires: rst_n_gold (\rst_n_gold), rst_n_gate (\rst_n_gate) -> rst_n
+Presumably equivalent wires: step_enable_gold (\step_enable_gold), step_enable_gate (\step_enable_gate) -> step_enable
+Presumably equivalent wires: input_current_q_gold (\input_current_q_gold), input_current_q_gate (\input_current_q_gate) -> input_current_q
+Presumably equivalent wires: voltage_q_gold (\voltage_q_gold), voltage_q_gate (\voltage_q_gate) -> voltage_q
+Presumably equivalent wires: spike_gold (\spike_gold), spike_gate (\spike_gate) -> spike
+Presumably equivalent wires: refractory_count_gold (\refractory_count_gold), refractory_count_gate (\refractory_count_gate) -> refractory_count
+Presumably equivalent wires: voltage_delta_q_gold (\voltage_delta_q_gold), voltage_delta_q_gate (\voltage_q_gate) -> voltage_delta_q
+Presumably equivalent wires: leaked_delta_q_gold (\leaked_delta_q_gold), leaked_delta_q_gate (\leaked_delta_q_gate) -> leaked_delta_q
+Presumably equivalent wires: integrated_q_gold (\integrated_q_gold), integrated_q_gate (\integrated_q_gate) -> integrated_q
+Presumably equivalent wires: next_voltage_q_gold (\next_voltage_q_gold), next_voltage_q_gate (\integrated_q_gate) -> next_voltage_q
+Changing input B of cell $procmux$123_gate ($mux): { \leaked_delta_q_gate [15] $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate } -> { \leaked_delta_q [15] $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate $formal/sources/lif_neuron_ce_satopt.v:39$not$108_Y_gate }
+Changing input A of cell $formal/sources/lif_neuron_ce_satopt.v:39$not$108_gate ($not): \leaked_delta_q_gate [15] -> \leaked_delta_q [15]
+Changing input B of cell $formal/sources/lif_neuron_ce_satopt.v:38$ne$105_gate ($ne): \leaked_delta_q_gate [15] -> \leaked_delta_q [15]
+Changing input A of cell $formal/sources/lif_neuron_ce_satopt.v:38$eq$104_gate ($eq): \leaked_delta_q_gate [15] -> \leaked_delta_q [15]
+Changing input A of cell $formal/sources/lif_neuron_ce_satopt.v:37$add$103_gate ($add): \leaked_delta_q_gate -> \leaked_delta_q
+Changing input B of cell $formal/sources/lif_neuron_ce_satopt.v:71$mul$89_gate ($mul): \voltage_q_gate -> \voltage_q
+Changing input A of cell $procmux$160_gate ($mux): \integrated_q_gate -> \integrated_q
+Changing input A of cell $formal/sources/lif_neuron_ce_satopt.v:141$ge$71_gate ($ge): \integrated_q_gate -> \integrated_q
+Changing input A of cell $formal/sources/lif_neuron_ce_satopt.v:135$sub$70_gate ($sub): \refractory_count_gate -> \refractory_count
+Changing input A of cell $formal/sources/lif_neuron_ce_satopt.v:133$ne$69_gate ($reduce_bool): \refractory_count_gate -> \refractory_count
+Changing input A of cell $procmux$229_gold ($mux): \next_voltage_q_gold -> \next_voltage_q
+Changing input A of cell $procmux$198_gold ($mux): \voltage_q_gold -> \voltage_q
+Changing input A of cell $procmux$171_gold ($mux): \integrated_q_gold -> \integrated_q
+Changing input A of cell $formal/sources/lif_neuron_ce_roundopt.v:47$lt$57_gold ($lt): { \integrated_q_gold [15] \integrated_q_gold } -> { \integrated_q [15] \integrated_q }
+Changing input A of cell $formal/sources/lif_neuron_ce_roundopt.v:44$gt$55_gold ($gt): { \integrated_q_gold [15] \integrated_q_gold } -> { \integrated_q [15] \integrated_q }
+Changing input A of cell $formal/sources/lif_neuron_ce_roundopt.v:42$add$44_gold ($add): { \leaked_delta_q_gold [15] \leaked_delta_q_gold } -> { \leaked_delta_q [15] \leaked_delta_q }
+Changing input B of cell $formal/sources/lif_neuron_ce_roundopt.v:95$mul$30_gold ($mul): \voltage_delta_q_gold -> \voltage_delta_q
+Changing input A of cell $formal/sources/lif_neuron_ce_roundopt.v:73$lt$22_gold ($lt): { \voltage_q_gold [15] \voltage_q_gold } -> { \voltage_q [15] \voltage_q }
+Changing input A of cell $formal/sources/lif_neuron_ce_roundopt.v:70$gt$20_gold ($gt): { \voltage_q_gold [15] \voltage_q_gold } -> { \voltage_q [15] \voltage_q }
+Changing input A of cell $formal/sources/lif_neuron_ce_roundopt.v:165$ge$13_gold ($ge): \next_voltage_q_gold -> \next_voltage_q
+Changing input A of cell $formal/sources/lif_neuron_ce_roundopt.v:159$sub$12_gold ($sub): \refractory_count_gold -> \refractory_count
+Changing input A of cell $formal/sources/lif_neuron_ce_roundopt.v:157$ne$11_gold ($reduce_bool): \refractory_count_gold -> \refractory_count
+
+7. Executing PREP pass.
+
+7.1. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+7.1.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\lif_neuron_ce_satopt'.
+Removing unused module `\lif_neuron_ce_roundopt'.
+Removed 2 unused modules.
+
+7.2. Executing PROC pass (convert processes to netlists).
+
+7.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+7.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+7.2.4. Executing PROC_INIT pass (extract init attributes).
+
+7.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+7.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+7.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+7.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+7.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+7.3. Executing FUTURE pass.
+
+7.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+7.5. Executing CHECK pass (checking for obvious problems).
+Checking module equiv...
+Found and reported 0 problems.
+
+7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+7.7. Executing OPT pass (performing simple optimizations).
+
+7.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+7.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 144 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Computing hashes of 142 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+7.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \equiv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+7.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \equiv.
+Performed a total of 0 changes.
+
+7.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 142 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Removed a total of 0 cells.
+
+7.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+7.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+7.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \equiv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+7.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \equiv.
+Performed a total of 0 changes.
+
+7.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 142 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Removed a total of 0 cells.
+
+7.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+7.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+7.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+7.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 17) from port A of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:47$lt$57_gold ($lt).
+Removed top 1 bits (of 17) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:47$lt$57_gold ($lt).
+Removed top 1 bits (of 17) from port A of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:44$gt$55_gold ($gt).
+Removed top 1 bits (of 17) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:44$gt$55_gold ($gt).
+Removed top 1 bits (of 17) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:47$lt$47_gold ($lt).
+Removed top 1 bits (of 17) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:44$gt$45_gold ($gt).
+Converting cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:42$add$44_gold ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:42$add$44_gold ($add).
+Removed top 1 bits (of 17) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:42$add$44_gold ($add).
+Removed top 12 bits (of 32) from port A of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:103$lt$36_gold ($lt).
+Removed top 16 bits (of 32) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:103$lt$36_gold ($lt).
+Removed top 12 bits (of 32) from port A of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:99$gt$34_gold ($gt).
+Removed top 16 bits (of 32) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:99$gt$34_gold ($gt).
+Removed top 20 bits (of 32) from mux cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:97$ternary$31_gold ($mux).
+Removed top 3 bits (of 15) from port A of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:95$mul$30_gold ($mul).
+Removed top 3 bits (of 31) from port Y of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:95$mul$30_gold ($mul).
+Removed top 1 bits (of 17) from port A of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:73$lt$22_gold ($lt).
+Removed top 1 bits (of 17) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:73$lt$22_gold ($lt).
+Removed top 1 bits (of 17) from port A of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:70$gt$20_gold ($gt).
+Removed top 1 bits (of 17) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:70$gt$20_gold ($gt).
+Removed top 2 bits (of 16) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:165$ge$13_gold ($ge).
+Removed top 12 bits (of 32) from port A of cell equiv.$formal/sources/lif_neuron_ce_satopt.v:79$lt$95_gate ($lt).
+Removed top 16 bits (of 32) from port B of cell equiv.$formal/sources/lif_neuron_ce_satopt.v:79$lt$95_gate ($lt).
+Removed top 12 bits (of 32) from port A of cell equiv.$formal/sources/lif_neuron_ce_satopt.v:75$gt$93_gate ($gt).
+Removed top 16 bits (of 32) from port B of cell equiv.$formal/sources/lif_neuron_ce_satopt.v:75$gt$93_gate ($gt).
+Removed top 20 bits (of 32) from mux cell equiv.$formal/sources/lif_neuron_ce_satopt.v:73$ternary$90_gate ($mux).
+Removed top 3 bits (of 15) from port A of cell equiv.$formal/sources/lif_neuron_ce_satopt.v:71$mul$89_gate ($mul).
+Removed top 3 bits (of 31) from port Y of cell equiv.$formal/sources/lif_neuron_ce_satopt.v:71$mul$89_gate ($mul).
+Removed top 2 bits (of 16) from port B of cell equiv.$formal/sources/lif_neuron_ce_satopt.v:141$ge$71_gate ($ge).
+Converting cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:97$add$32_gold ($add) from unsigned to signed.
+Removed top 3 bits (of 32) from port A of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:97$add$32_gold ($add).
+Removed top 19 bits (of 32) from port B of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:97$add$32_gold ($add).
+Removed top 2 bits (of 32) from port Y of cell equiv.$formal/sources/lif_neuron_ce_roundopt.v:97$add$32_gold ($add).
+Converting cell equiv.$formal/sources/lif_neuron_ce_satopt.v:73$add$91_gate ($add) from unsigned to signed.
+Removed top 3 bits (of 32) from port A of cell equiv.$formal/sources/lif_neuron_ce_satopt.v:73$add$91_gate ($add).
+Removed top 19 bits (of 32) from port B of cell equiv.$formal/sources/lif_neuron_ce_satopt.v:73$add$91_gate ($add).
+Removed top 2 bits (of 32) from port Y of cell equiv.$formal/sources/lif_neuron_ce_satopt.v:73$add$91_gate ($add).
+Removed top 20 bits (of 32) from wire equiv.$formal/sources/lif_neuron_ce_satopt.v:73$ternary$90_Y_gate.
+Removed top 20 bits (of 32) from wire equiv.$formal/sources/lif_neuron_ce_roundopt.v:97$ternary$31_Y_gold.
+
+7.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+7.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.11. Executing OPT pass (performing simple optimizations).
+
+7.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+7.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 142 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Removed a total of 0 cells.
+
+7.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+7.11.4. Finished fast OPT passes.
+
+7.12. Executing SORT pass.
+
+7.13. Printing statistics.
+
+=== equiv ===
+
+        +----------Local Count, excluding submodules.
+        |
+      102 wires
+     1161 wire bits
+       53 public wires
+      693 public wire bits
+        6 ports
+       36 port bits
+      142 cells
+        4   $add
+        1   $eq
+       83   $equiv
+        2   $ge
+        5   $gt
+        1   $logic_and
+        5   $lt
+        2   $mul
+       25   $mux
+        1   $ne
+        1   $not
+        2   $reduce_and
+        3   $reduce_bool
+        6   $sdffe
+        1   $sub
+
+7.14. Executing CHECK pass (checking for obvious problems).
+Checking module equiv...
+Found and reported 0 problems.
+
+8. Executing EQUIV_SIMPLE pass.
+Found 83 unproven $equiv cells (7 groups) in equiv:
+ Grouping SAT models for \voltage_q:
+  Trying to prove $equiv for \voltage_q [0]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [1]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [2]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [3]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [4]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [5]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [6]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [7]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [8]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [9]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [10]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [11]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [12]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [13]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [14]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_q [15]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \spike:
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \refractory_count:
+  Trying to prove $equiv for \refractory_count [0]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \refractory_count [1]:
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \voltage_delta_q:
+  Trying to prove $equiv for \voltage_delta_q [0]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [1]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [2]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [3]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [4]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [5]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [6]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [7]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [8]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [9]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [10]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [11]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [12]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [13]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [14]:
+ezsat
+ezsat
+ failed.
+  Trying to prove $equiv for \voltage_delta_q [15]:
+ezsat
+ezsat
+ failed.
+ Grouping SAT models for \leaked_delta_q:
+  Trying to prove $equiv for \leaked_delta_q [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \leaked_delta_q [15]:
+ezsat
+    success!
+ Grouping SAT models for \integrated_q:
+  Trying to prove $equiv for \integrated_q [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \integrated_q [15]:
+ezsat
+    success!
+ Grouping SAT models for \next_voltage_q:
+  Trying to prove $equiv for \next_voltage_q [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \next_voltage_q [15]:
+ezsat
+    success!
+Proved 48 previously unproven $equiv cells.
+
+9. Executing EQUIV_INDUCT pass.
+Found 35 unproven $equiv cells in module equiv:
+  Proving existence of base case for step 1. (20578 clauses over 7258 variables)
+  Proving induction step 1. (42108 clauses over 14821 variables)
+  Proof for induction step holds. Entire workset of 35 cells proven!
+Proved 35 previously unproven $equiv cells.
+
+10. Executing EQUIV_STATUS pass.
+Found 83 $equiv cells in equiv:
+  Of those cells 83 are proven and 0 are unproven.
+  Equivalence successfully proven!
+
+End of script. Logfile hash: 8daa7d0c7e
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 2% 11x opt_expr (0 sec), 2% 10x opt_clean (0 sec), ...

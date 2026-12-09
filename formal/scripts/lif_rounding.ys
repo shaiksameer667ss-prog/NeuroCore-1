@@ -1,0 +1,9 @@
+read_verilog -formal formal/sources/lif_neuron_ce.v formal/sources/lif_neuron_ce_roundopt.v
+proc
+memory
+opt
+equiv_make lif_neuron_ce lif_neuron_ce_roundopt equiv
+prep -top equiv
+equiv_simple -seq 1
+equiv_induct -seq 8
+equiv_status -assert

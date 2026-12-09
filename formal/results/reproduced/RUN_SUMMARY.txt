@@ -1,0 +1,8 @@
+NeuroCore formal proof reproduction
+Yosys: Yosys 0.71+211 (git sha1 bc7e35f27, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+stdp_synapse_default: PASS (162 proven, 0 unproven)
+stdp_synapse_init2867: PASS (162 proven, 0 unproven)
+lif_rounding: PASS (83 proven, 0 unproven)
+lif_saturation: PASS (83 proven, 0 unproven)
+bram_stdp_rounding: PASS (704 proven, 0 unproven)

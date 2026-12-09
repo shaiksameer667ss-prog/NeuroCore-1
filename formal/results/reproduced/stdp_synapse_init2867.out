@@ -1,0 +1,1310 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+211 (git sha1 bc7e35f27, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `formal/scripts/stdp_synapse_init2867.ys' --
+
+1. Executing Verilog-2005 frontend: formal/sources/stdp_synapse.v
+Parsing formal Verilog input from `formal/sources/stdp_synapse.v' to AST representation.
+Generating RTLIL representation for module `\stdp_synapse'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: formal/sources/stdp_synapse_opt.v
+Parsing formal Verilog input from `formal/sources/stdp_synapse_opt.v' to AST representation.
+Generating RTLIL representation for module `\stdp_synapse_opt'.
+Successfully finished Verilog frontend.
+Parameter \INITIAL_WEIGHT_Q = 2867
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\stdp_synapse'.
+Parameter \INITIAL_WEIGHT_Q = 2867
+Generating RTLIL representation for module `$paramod\stdp_synapse\INITIAL_WEIGHT_Q=s32'00000000000000000000101100110011'.
+Parameter \INITIAL_WEIGHT_Q = 2867
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\stdp_synapse_opt'.
+Parameter \INITIAL_WEIGHT_Q = 2867
+Generating RTLIL representation for module `$paramod\stdp_synapse_opt\INITIAL_WEIGHT_Q=s32'00000000000000000000101100110011'.
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:274$proc$544'.
+Found and cleaned up 1 empty switch in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:271$proc$515'.
+Found and cleaned up 1 empty switch in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:258$proc$487'.
+Found and cleaned up 1 empty switch in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:255$proc$459'.
+Cleaned up 5 empty switches.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $formal/sources/stdp_synapse_opt.v:294$proc$585 in module stdp_synapse_opt.
+Marked 2 switch rules as full_case in process $formal/sources/stdp_synapse_opt.v:287$proc$573 in module stdp_synapse_opt.
+Marked 3 switch rules as full_case in process $formal/sources/stdp_synapse_opt.v:274$proc$544 in module stdp_synapse_opt.
+Marked 3 switch rules as full_case in process $formal/sources/stdp_synapse_opt.v:271$proc$515 in module stdp_synapse_opt.
+Marked 3 switch rules as full_case in process $formal/sources/stdp_synapse_opt.v:258$proc$487 in module stdp_synapse_opt.
+Marked 3 switch rules as full_case in process $formal/sources/stdp_synapse_opt.v:255$proc$459 in module stdp_synapse_opt.
+Marked 3 switch rules as full_case in process $formal/sources/stdp_synapse_opt.v:335$proc$449 in module stdp_synapse_opt.
+Marked 2 switch rules as full_case in process $formal/sources/stdp_synapse_opt.v:307$proc$446 in module stdp_synapse_opt.
+Marked 2 switch rules as full_case in process $formal/sources/stdp_synapse.v:267$proc$422 in module stdp_synapse.
+Marked 2 switch rules as full_case in process $formal/sources/stdp_synapse.v:260$proc$411 in module stdp_synapse.
+Marked 3 switch rules as full_case in process $formal/sources/stdp_synapse.v:235$proc$390 in module stdp_synapse.
+Marked 3 switch rules as full_case in process $formal/sources/stdp_synapse.v:231$proc$369 in module stdp_synapse.
+Marked 3 switch rules as full_case in process $formal/sources/stdp_synapse.v:218$proc$348 in module stdp_synapse.
+Marked 3 switch rules as full_case in process $formal/sources/stdp_synapse.v:214$proc$327 in module stdp_synapse.
+Marked 3 switch rules as full_case in process $formal/sources/stdp_synapse.v:310$proc$317 in module stdp_synapse.
+Marked 2 switch rules as full_case in process $formal/sources/stdp_synapse.v:280$proc$314 in module stdp_synapse.
+Removed a total of 0 dead cases.
+
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 87 assignments to connections.
+
+5.4. Executing PROC_INIT pass (extract init attributes).
+
+5.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~42 debug messages>
+
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:294$proc$585'.
+     1/2: $2\sat_add_trace$func$formal/sources/stdp_synapse_opt.v:294$445.$result[23:0]$596
+     2/2: $1\sat_add_trace$func$formal/sources/stdp_synapse_opt.v:294$445.$result[23:0]$594
+Creating decoders for process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:287$proc$573'.
+     1/2: $2\sat_add_trace$func$formal/sources/stdp_synapse_opt.v:287$444.$result[23:0]$584
+     2/2: $1\sat_add_trace$func$formal/sources/stdp_synapse_opt.v:287$444.$result[23:0]$582
+Creating decoders for process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:274$proc$544'.
+     1/3: $2\learning_mul$func$formal/sources/stdp_synapse_opt.v:274$443.$result[15:0]$572
+     2/3: $1\learning_mul$func$formal/sources/stdp_synapse_opt.v:274$443.$result[15:0]$570
+     3/3: $1\learning_mul$func$formal/sources/stdp_synapse_opt.v:274$443.rounded[39:0]$562
+Creating decoders for process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:271$proc$515'.
+     1/3: $2\learning_mul$func$formal/sources/stdp_synapse_opt.v:271$442.$result[15:0]$543
+     2/3: $1\learning_mul$func$formal/sources/stdp_synapse_opt.v:271$442.$result[15:0]$541
+     3/3: $1\learning_mul$func$formal/sources/stdp_synapse_opt.v:271$442.rounded[39:0]$533
+Creating decoders for process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:258$proc$487'.
+     1/3: $2\qmul_trace$func$formal/sources/stdp_synapse_opt.v:258$441.$result[23:0]$514
+     2/3: $1\qmul_trace$func$formal/sources/stdp_synapse_opt.v:258$441.$result[23:0]$512
+     3/3: $1\qmul_trace$func$formal/sources/stdp_synapse_opt.v:258$441.rounded[39:0]$504
+Creating decoders for process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:255$proc$459'.
+     1/3: $2\qmul_trace$func$formal/sources/stdp_synapse_opt.v:255$440.$result[23:0]$486
+     2/3: $1\qmul_trace$func$formal/sources/stdp_synapse_opt.v:255$440.$result[23:0]$484
+     3/3: $1\qmul_trace$func$formal/sources/stdp_synapse_opt.v:255$440.rounded[39:0]$476
+Creating decoders for process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:335$proc$449'.
+     1/7: $3\clip_weight$func$formal/sources/stdp_synapse_opt.v:353$439.$result[15:0]$458
+     2/7: $2\clip_weight$func$formal/sources/stdp_synapse_opt.v:353$439.$result[15:0]$456
+     3/7: $0\post_trace_q[23:0]
+     4/7: $0\pre_trace_q[23:0]
+     5/7: $0\weight_q[15:0]
+     6/7: $1\clip_weight$func$formal/sources/stdp_synapse_opt.v:353$439.candidate[17:0]$454
+     7/7: $1\clip_weight$func$formal/sources/stdp_synapse_opt.v:353$439.$result[15:0]$453
+Creating decoders for process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:307$proc$446'.
+     1/2: $2\weight_candidate[17:0]
+     2/2: $1\weight_candidate[17:0]
+Creating decoders for process `\stdp_synapse.$formal/sources/stdp_synapse.v:267$proc$422'.
+     1/2: $2\sat_add_trace$func$formal/sources/stdp_synapse.v:267$311.$result[23:0]$432
+     2/2: $1\sat_add_trace$func$formal/sources/stdp_synapse.v:267$311.$result[23:0]$430
+Creating decoders for process `\stdp_synapse.$formal/sources/stdp_synapse.v:260$proc$411'.
+     1/2: $2\sat_add_trace$func$formal/sources/stdp_synapse.v:260$310.$result[23:0]$421
+     2/2: $1\sat_add_trace$func$formal/sources/stdp_synapse.v:260$310.$result[23:0]$419
+Creating decoders for process `\stdp_synapse.$formal/sources/stdp_synapse.v:235$proc$390'.
+     1/3: $2\learning_mul$func$formal/sources/stdp_synapse.v:235$309.$result[15:0]$410
+     2/3: $1\learning_mul$func$formal/sources/stdp_synapse.v:235$309.$result[15:0]$408
+     3/3: $1\learning_mul$func$formal/sources/stdp_synapse.v:235$309.rounded[39:0]$400
+Creating decoders for process `\stdp_synapse.$formal/sources/stdp_synapse.v:231$proc$369'.
+     1/3: $2\learning_mul$func$formal/sources/stdp_synapse.v:231$308.$result[15:0]$389
+     2/3: $1\learning_mul$func$formal/sources/stdp_synapse.v:231$308.$result[15:0]$387
+     3/3: $1\learning_mul$func$formal/sources/stdp_synapse.v:231$308.rounded[39:0]$379
+Creating decoders for process `\stdp_synapse.$formal/sources/stdp_synapse.v:218$proc$348'.
+     1/3: $2\qmul_trace$func$formal/sources/stdp_synapse.v:218$307.$result[23:0]$368
+     2/3: $1\qmul_trace$func$formal/sources/stdp_synapse.v:218$307.$result[23:0]$366
+     3/3: $1\qmul_trace$func$formal/sources/stdp_synapse.v:218$307.rounded[39:0]$358
+Creating decoders for process `\stdp_synapse.$formal/sources/stdp_synapse.v:214$proc$327'.
+     1/3: $2\qmul_trace$func$formal/sources/stdp_synapse.v:214$306.$result[23:0]$347
+     2/3: $1\qmul_trace$func$formal/sources/stdp_synapse.v:214$306.$result[23:0]$345
+     3/3: $1\qmul_trace$func$formal/sources/stdp_synapse.v:214$306.rounded[39:0]$337
+Creating decoders for process `\stdp_synapse.$formal/sources/stdp_synapse.v:310$proc$317'.
+     1/7: $3\clip_weight$func$formal/sources/stdp_synapse.v:330$305.$result[15:0]$326
+     2/7: $2\clip_weight$func$formal/sources/stdp_synapse.v:330$305.$result[15:0]$324
+     3/7: $0\post_trace_q[23:0]
+     4/7: $0\pre_trace_q[23:0]
+     5/7: $0\weight_q[15:0]
+     6/7: $1\clip_weight$func$formal/sources/stdp_synapse.v:330$305.candidate[17:0]$322
+     7/7: $1\clip_weight$func$formal/sources/stdp_synapse.v:330$305.$result[15:0]$321
+Creating decoders for process `\stdp_synapse.$formal/sources/stdp_synapse.v:280$proc$314'.
+     1/2: $2\weight_candidate[17:0]
+     2/2: $1\weight_candidate[17:0]
+
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\stdp_synapse_opt.\sat_add_trace$func$formal/sources/stdp_synapse_opt.v:294$438.$result' from process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:294$proc$585'.
+No latch inferred for signal `\stdp_synapse_opt.\sat_add_trace$func$formal/sources/stdp_synapse_opt.v:287$437.$result' from process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:287$proc$573'.
+No latch inferred for signal `\stdp_synapse_opt.\learning_mul$func$formal/sources/stdp_synapse_opt.v:274$436.$result' from process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:274$proc$544'.
+No latch inferred for signal `\stdp_synapse_opt.\learning_mul$func$formal/sources/stdp_synapse_opt.v:271$435.$result' from process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:271$proc$515'.
+No latch inferred for signal `\stdp_synapse_opt.\qmul_trace$func$formal/sources/stdp_synapse_opt.v:258$434.$result' from process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:258$proc$487'.
+No latch inferred for signal `\stdp_synapse_opt.\qmul_trace$func$formal/sources/stdp_synapse_opt.v:255$433.$result' from process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:255$proc$459'.
+No latch inferred for signal `\stdp_synapse_opt.\weight_candidate' from process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:307$proc$446'.
+No latch inferred for signal `\stdp_synapse.\sat_add_trace$func$formal/sources/stdp_synapse.v:267$304.$result' from process `\stdp_synapse.$formal/sources/stdp_synapse.v:267$proc$422'.
+No latch inferred for signal `\stdp_synapse.\sat_add_trace$func$formal/sources/stdp_synapse.v:260$303.$result' from process `\stdp_synapse.$formal/sources/stdp_synapse.v:260$proc$411'.
+No latch inferred for signal `\stdp_synapse.\learning_mul$func$formal/sources/stdp_synapse.v:235$302.$result' from process `\stdp_synapse.$formal/sources/stdp_synapse.v:235$proc$390'.
+No latch inferred for signal `\stdp_synapse.\learning_mul$func$formal/sources/stdp_synapse.v:231$301.$result' from process `\stdp_synapse.$formal/sources/stdp_synapse.v:231$proc$369'.
+No latch inferred for signal `\stdp_synapse.\qmul_trace$func$formal/sources/stdp_synapse.v:218$300.$result' from process `\stdp_synapse.$formal/sources/stdp_synapse.v:218$proc$348'.
+No latch inferred for signal `\stdp_synapse.\qmul_trace$func$formal/sources/stdp_synapse.v:214$299.$result' from process `\stdp_synapse.$formal/sources/stdp_synapse.v:214$proc$327'.
+No latch inferred for signal `\stdp_synapse.\weight_candidate' from process `\stdp_synapse.$formal/sources/stdp_synapse.v:280$proc$314'.
+
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\stdp_synapse_opt.\weight_q' using process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:335$proc$449'.
+  created $dff cell `$procdff$801' with positive edge clock.
+Creating register for signal `\stdp_synapse_opt.\pre_trace_q' using process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:335$proc$449'.
+  created $dff cell `$procdff$802' with positive edge clock.
+Creating register for signal `\stdp_synapse_opt.\post_trace_q' using process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:335$proc$449'.
+  created $dff cell `$procdff$803' with positive edge clock.
+Creating register for signal `\stdp_synapse_opt.\clip_weight$func$formal/sources/stdp_synapse_opt.v:353$439.$result' using process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:335$proc$449'.
+  created $dff cell `$procdff$804' with positive edge clock.
+Creating register for signal `\stdp_synapse_opt.\clip_weight$func$formal/sources/stdp_synapse_opt.v:353$439.candidate' using process `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:335$proc$449'.
+  created $dff cell `$procdff$805' with positive edge clock.
+Creating register for signal `\stdp_synapse.\weight_q' using process `\stdp_synapse.$formal/sources/stdp_synapse.v:310$proc$317'.
+  created $dff cell `$procdff$806' with positive edge clock.
+Creating register for signal `\stdp_synapse.\pre_trace_q' using process `\stdp_synapse.$formal/sources/stdp_synapse.v:310$proc$317'.
+  created $dff cell `$procdff$807' with positive edge clock.
+Creating register for signal `\stdp_synapse.\post_trace_q' using process `\stdp_synapse.$formal/sources/stdp_synapse.v:310$proc$317'.
+  created $dff cell `$procdff$808' with positive edge clock.
+Creating register for signal `\stdp_synapse.\clip_weight$func$formal/sources/stdp_synapse.v:330$305.$result' using process `\stdp_synapse.$formal/sources/stdp_synapse.v:310$proc$317'.
+  created $dff cell `$procdff$809' with positive edge clock.
+Creating register for signal `\stdp_synapse.\clip_weight$func$formal/sources/stdp_synapse.v:330$305.candidate' using process `\stdp_synapse.$formal/sources/stdp_synapse.v:310$proc$317'.
+  created $dff cell `$procdff$810' with positive edge clock.
+
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:294$proc$585'.
+Removing empty process `stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:294$proc$585'.
+Found and cleaned up 2 empty switches in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:287$proc$573'.
+Removing empty process `stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:287$proc$573'.
+Found and cleaned up 3 empty switches in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:274$proc$544'.
+Removing empty process `stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:274$proc$544'.
+Found and cleaned up 3 empty switches in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:271$proc$515'.
+Removing empty process `stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:271$proc$515'.
+Found and cleaned up 3 empty switches in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:258$proc$487'.
+Removing empty process `stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:258$proc$487'.
+Found and cleaned up 3 empty switches in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:255$proc$459'.
+Removing empty process `stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:255$proc$459'.
+Found and cleaned up 3 empty switches in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:335$proc$449'.
+Removing empty process `stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:335$proc$449'.
+Found and cleaned up 2 empty switches in `\stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:307$proc$446'.
+Removing empty process `stdp_synapse_opt.$formal/sources/stdp_synapse_opt.v:307$proc$446'.
+Found and cleaned up 2 empty switches in `\stdp_synapse.$formal/sources/stdp_synapse.v:267$proc$422'.
+Removing empty process `stdp_synapse.$formal/sources/stdp_synapse.v:267$proc$422'.
+Found and cleaned up 2 empty switches in `\stdp_synapse.$formal/sources/stdp_synapse.v:260$proc$411'.
+Removing empty process `stdp_synapse.$formal/sources/stdp_synapse.v:260$proc$411'.
+Found and cleaned up 3 empty switches in `\stdp_synapse.$formal/sources/stdp_synapse.v:235$proc$390'.
+Removing empty process `stdp_synapse.$formal/sources/stdp_synapse.v:235$proc$390'.
+Found and cleaned up 3 empty switches in `\stdp_synapse.$formal/sources/stdp_synapse.v:231$proc$369'.
+Removing empty process `stdp_synapse.$formal/sources/stdp_synapse.v:231$proc$369'.
+Found and cleaned up 3 empty switches in `\stdp_synapse.$formal/sources/stdp_synapse.v:218$proc$348'.
+Removing empty process `stdp_synapse.$formal/sources/stdp_synapse.v:218$proc$348'.
+Found and cleaned up 3 empty switches in `\stdp_synapse.$formal/sources/stdp_synapse.v:214$proc$327'.
+Removing empty process `stdp_synapse.$formal/sources/stdp_synapse.v:214$proc$327'.
+Found and cleaned up 3 empty switches in `\stdp_synapse.$formal/sources/stdp_synapse.v:310$proc$317'.
+Removing empty process `stdp_synapse.$formal/sources/stdp_synapse.v:310$proc$317'.
+Found and cleaned up 2 empty switches in `\stdp_synapse.$formal/sources/stdp_synapse.v:280$proc$314'.
+Removing empty process `stdp_synapse.$formal/sources/stdp_synapse.v:280$proc$314'.
+Cleaned up 42 empty switches.
+
+5.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stdp_synapse_opt.
+<suppressed ~31 debug messages>
+Optimizing module stdp_synapse.
+<suppressed ~15 debug messages>
+
+6. Executing MEMORY pass.
+
+6.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stdp_synapse_opt..
+Finding unused cells or wires in module \stdp_synapse..
+Removed 10 unused cells and 283 unused wires.
+<suppressed ~14 debug messages>
+
+6.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stdp_synapse_opt..
+Finding unused cells or wires in module \stdp_synapse..
+
+6.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stdp_synapse_opt.
+Optimizing module stdp_synapse.
+<suppressed ~3 debug messages>
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stdp_synapse_opt'.
+Computing hashes of 88 cells of `\stdp_synapse_opt'.
+Finding duplicate cells in `\stdp_synapse_opt'.
+Finding identical cells in module `\stdp_synapse'.
+Computing hashes of 79 cells of `\stdp_synapse'.
+Finding duplicate cells in `\stdp_synapse'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stdp_synapse_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$619.
+    dead port 1/2 on $mux $procmux$610.
+    dead port 1/2 on $mux $procmux$601.
+    dead port 1/2 on $mux $procmux$643.
+    dead port 1/2 on $mux $procmux$655.
+    dead port 1/2 on $mux $procmux$667.
+    dead port 2/2 on $mux $procmux$670.
+    dead port 2/2 on $mux $procmux$676.
+    dead port 1/2 on $mux $procmux$631.
+Running muxtree optimizer on module \stdp_synapse..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$772.
+    dead port 1/2 on $mux $procmux$769.
+    dead port 1/2 on $mux $procmux$757.
+    dead port 1/2 on $mux $procmux$745.
+    dead port 1/2 on $mux $procmux$733.
+    dead port 1/2 on $mux $procmux$721.
+    dead port 1/2 on $mux $procmux$712.
+    dead port 1/2 on $mux $procmux$703.
+    dead port 2/2 on $mux $procmux$778.
+Removed 18 multiplexer ports.
+<suppressed ~98 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stdp_synapse_opt.
+  Optimizing cells in module \stdp_synapse.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stdp_synapse_opt'.
+Computing hashes of 79 cells of `\stdp_synapse_opt'.
+Finding duplicate cells in `\stdp_synapse_opt'.
+Finding identical cells in module `\stdp_synapse'.
+Computing hashes of 70 cells of `\stdp_synapse'.
+Finding duplicate cells in `\stdp_synapse'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$803 ($dff) from module stdp_synapse_opt (D = \sat_add_trace$func$formal/sources/stdp_synapse_opt.v:294$438.$result [22:0], Q = \post_trace_q [22:0], rval = 23'00000000000000000000000).
+Adding SRST signal on $procdff$803 ($dff) from module stdp_synapse_opt (D = $2\sat_add_trace$func$formal/sources/stdp_synapse_opt.v:294$445.$result[23:0]$596 [23], Q = \post_trace_q [23], rval = 1'0).
+Adding SRST signal on $procdff$802 ($dff) from module stdp_synapse_opt (D = \sat_add_trace$func$formal/sources/stdp_synapse_opt.v:287$437.$result [22:0], Q = \pre_trace_q [22:0], rval = 23'00000000000000000000000).
+Adding SRST signal on $procdff$802 ($dff) from module stdp_synapse_opt (D = $2\sat_add_trace$func$formal/sources/stdp_synapse_opt.v:287$444.$result[23:0]$584 [23], Q = \pre_trace_q [23], rval = 1'0).
+Adding SRST signal on $procdff$801 ($dff) from module stdp_synapse_opt (D = $2\clip_weight$func$formal/sources/stdp_synapse_opt.v:353$439.$result[15:0]$456, Q = \weight_q, rval = 16'0000101100110011).
+Adding SRST signal on $procdff$806 ($dff) from module stdp_synapse (D = $2\clip_weight$func$formal/sources/stdp_synapse.v:330$305.$result[15:0]$324, Q = \weight_q, rval = 16'0000101100110011).
+Adding SRST signal on $procdff$808 ($dff) from module stdp_synapse (D = \sat_add_trace$func$formal/sources/stdp_synapse.v:267$304.$result [22:0], Q = \post_trace_q [22:0], rval = 23'00000000000000000000000).
+Adding SRST signal on $procdff$808 ($dff) from module stdp_synapse (D = $2\sat_add_trace$func$formal/sources/stdp_synapse.v:267$311.$result[23:0]$432 [23], Q = \post_trace_q [23], rval = 1'0).
+Adding SRST signal on $procdff$807 ($dff) from module stdp_synapse (D = \sat_add_trace$func$formal/sources/stdp_synapse.v:260$303.$result [22:0], Q = \pre_trace_q [22:0], rval = 23'00000000000000000000000).
+Adding SRST signal on $procdff$807 ($dff) from module stdp_synapse (D = $2\sat_add_trace$func$formal/sources/stdp_synapse.v:260$310.$result[23:0]$421 [23], Q = \pre_trace_q [23], rval = 1'0).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stdp_synapse_opt..
+Finding unused cells or wires in module \stdp_synapse..
+Removed 6 unused cells and 24 unused wires.
+<suppressed ~8 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stdp_synapse_opt.
+Optimizing module stdp_synapse.
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stdp_synapse_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stdp_synapse..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~78 debug messages>
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stdp_synapse_opt.
+  Optimizing cells in module \stdp_synapse.
+Performed a total of 0 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stdp_synapse_opt'.
+Computing hashes of 82 cells of `\stdp_synapse_opt'.
+Finding duplicate cells in `\stdp_synapse_opt'.
+Computing hashes of 81 cells of `\stdp_synapse_opt'.
+Finding duplicate cells in `\stdp_synapse_opt'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\stdp_synapse'.
+Computing hashes of 73 cells of `\stdp_synapse'.
+Finding duplicate cells in `\stdp_synapse'.
+Computing hashes of 72 cells of `\stdp_synapse'.
+Finding duplicate cells in `\stdp_synapse'.
+<suppressed ~3 debug messages>
+Removed a total of 2 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$823 ($sdff) from module stdp_synapse_opt (D = $3\clip_weight$func$formal/sources/stdp_synapse_opt.v:353$439.$result[15:0]$458 [12], Q = \weight_q [12], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$823 ($sdff) from module stdp_synapse_opt (D = { \weight_candidate [15:13] \weight_candidate [10] \weight_candidate [7:6] \weight_candidate [3:2] }, Q = { \weight_q [15:13] \weight_q [10] \weight_q [7:6] \weight_q [3:2] }, rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:337:slice$824 ($sdff) from module stdp_synapse (D = $3\clip_weight$func$formal/sources/stdp_synapse.v:330$305.$result[15:0]$326 [12], Q = \weight_q [12], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$824 ($sdff) from module stdp_synapse (D = { \weight_candidate [15:13] \weight_candidate [10] \weight_candidate [7:6] \weight_candidate [3:2] }, Q = { \weight_q [15:13] \weight_q [10] \weight_q [7:6] \weight_q [3:2] }, rval = 8'00000000).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stdp_synapse_opt..
+Finding unused cells or wires in module \stdp_synapse..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~2 debug messages>
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stdp_synapse_opt.
+Optimizing module stdp_synapse.
+
+7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stdp_synapse_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stdp_synapse..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stdp_synapse_opt.
+  Optimizing cells in module \stdp_synapse.
+Performed a total of 0 changes.
+
+7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stdp_synapse_opt'.
+Computing hashes of 87 cells of `\stdp_synapse_opt'.
+Finding duplicate cells in `\stdp_synapse_opt'.
+Computing hashes of 85 cells of `\stdp_synapse_opt'.
+Finding duplicate cells in `\stdp_synapse_opt'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\stdp_synapse'.
+Computing hashes of 78 cells of `\stdp_synapse'.
+Finding duplicate cells in `\stdp_synapse'.
+Computing hashes of 76 cells of `\stdp_synapse'.
+Finding duplicate cells in `\stdp_synapse'.
+<suppressed ~6 debug messages>
+Removed a total of 4 cells.
+
+7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stdp_synapse_opt..
+Finding unused cells or wires in module \stdp_synapse..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~2 debug messages>
+
+7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stdp_synapse_opt.
+Optimizing module stdp_synapse.
+
+7.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stdp_synapse_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stdp_synapse..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+7.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stdp_synapse_opt.
+  Optimizing cells in module \stdp_synapse.
+Performed a total of 0 changes.
+
+7.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stdp_synapse_opt'.
+Computing hashes of 85 cells of `\stdp_synapse_opt'.
+Finding duplicate cells in `\stdp_synapse_opt'.
+Finding identical cells in module `\stdp_synapse'.
+Computing hashes of 76 cells of `\stdp_synapse'.
+Finding duplicate cells in `\stdp_synapse'.
+Removed a total of 0 cells.
+
+7.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stdp_synapse_opt..
+Finding unused cells or wires in module \stdp_synapse..
+
+7.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stdp_synapse_opt.
+Optimizing module stdp_synapse.
+
+7.30. Finished fast OPT passes. (There is nothing left to do.)
+
+8. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: clk_gold (\clk_gold), clk_gate (\clk_gate) -> clk
+Presumably equivalent wires: rst_n_gold (\rst_n_gold), rst_n_gate (\rst_n_gate) -> rst_n
+Presumably equivalent wires: pre_spike_gold (\pre_spike_gold), pre_spike_gate (\pre_spike_gate) -> pre_spike
+Presumably equivalent wires: post_spike_gold (\post_spike_gold), post_spike_gate (\post_spike_gate) -> post_spike
+Presumably equivalent wires: weight_q_gold (\weight_q_gold), weight_q_gate (\weight_q_gate) -> weight_q
+Presumably equivalent wires: pre_trace_q_gold (\pre_trace_q_gold), pre_trace_q_gate (\pre_trace_q_gate) -> pre_trace_q
+Presumably equivalent wires: post_trace_q_gold (\post_trace_q_gold), post_trace_q_gate (\post_trace_q_gate) -> post_trace_q
+Presumably equivalent wires: pre_trace_decayed_q_gold (\pre_trace_decayed_q_gold), pre_trace_decayed_q_gate (\pre_trace_decayed_q_gate) -> pre_trace_decayed_q
+Presumably equivalent wires: post_trace_decayed_q_gold (\post_trace_decayed_q_gold), post_trace_decayed_q_gate (\post_trace_decayed_q_gate) -> post_trace_decayed_q
+Presumably equivalent wires: potentiation_q_gold (\potentiation_q_gold), potentiation_q_gate (\potentiation_q_gate) -> potentiation_q
+Presumably equivalent wires: depression_q_gold (\depression_q_gold), depression_q_gate (\depression_q_gate) -> depression_q
+Presumably equivalent wires: next_pre_trace_q_gold (\sat_add_trace$func$formal/sources/stdp_synapse.v:260$303.$result_gold), next_pre_trace_q_gate (\sat_add_trace$func$formal/sources/stdp_synapse_opt.v:287$437.$result_gate) -> next_pre_trace_q
+Presumably equivalent wires: next_post_trace_q_gold (\sat_add_trace$func$formal/sources/stdp_synapse.v:267$304.$result_gold), next_post_trace_q_gate (\sat_add_trace$func$formal/sources/stdp_synapse_opt.v:294$438.$result_gate) -> next_post_trace_q
+Presumably equivalent wires: weight_candidate_gold (\weight_candidate_gold), weight_candidate_gate (\weight_candidate_gate) -> weight_candidate
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:315$add$447_gate ($add): { \potentiation_q_gate [15] \potentiation_q_gate [15] \potentiation_q_gate } -> { \potentiation_q [15] \potentiation_q [15] \potentiation_q }
+Changing input A of cell $formal/sources/stdp_synapse_opt.v:315$add$447_gate ($add): { \weight_q_gate [15] \weight_q_gate [15] \weight_q_gate } -> { \weight_q [15] \weight_q [15] \weight_q }
+Changing input A of cell $formal/sources/stdp_synapse_opt.v:45$add$592_gate ($add): { \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate } -> { \post_trace_decayed_q [23] \post_trace_decayed_q }
+Changing input A of cell $formal/sources/stdp_synapse_opt.v:45$add$580_gate ($add): { \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate } -> { \pre_trace_decayed_q [23] \pre_trace_decayed_q }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:174$add$560_gate ($add): { \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate 1'0 } -> { \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q 1'0 }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:174$add$558_gate ($add): { \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate 2'00 } -> { \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q 2'00 }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:174$add$556_gate ($add): { \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate 5'00000 } -> { \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q 5'00000 }
+Changing input A of cell $formal/sources/stdp_synapse_opt.v:174$add$556_gate ($add): { \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate [23] \post_trace_decayed_q_gate 6'000000 } -> { \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q 6'000000 }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:162$add$531_gate ($add): { \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate } -> { \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:162$add$530_gate ($add): { \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate 2'00 } -> { \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q 2'00 }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:162$add$528_gate ($add): { \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate 3'000 } -> { \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q 3'000 }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:162$add$526_gate ($add): { \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate 6'000000 } -> { \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q 6'000000 }
+Changing input A of cell $formal/sources/stdp_synapse_opt.v:162$add$526_gate ($add): { \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate [23] \pre_trace_decayed_q_gate 7'0000000 } -> { \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q 7'0000000 }
+Changing input A of cell $procmux$664_gate ($mux): \weight_candidate_gate [15:0] -> \weight_candidate [15:0]
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:92$sub$502_gate ($sub): { \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate 3'000 } -> { \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q 3'000 }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:92$sub$500_gate ($sub): { \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate 6'000000 } -> { \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q 6'000000 }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:92$sub$498_gate ($sub): { \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate 7'0000000 } -> { \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q 7'0000000 }
+Changing input A of cell $formal/sources/stdp_synapse_opt.v:92$sub$498_gate ($sub): { \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate [23] \post_trace_q_gate 12'000000000000 } -> { \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q 12'000000000000 }
+Changing input A of cell $procmux$697_gate ($mux): { \weight_q_gate [15] \weight_q_gate [15] \weight_q_gate } -> { \weight_q [15] \weight_q [15] \weight_q }
+Changing input D of cell $auto$ff.cc:337:slice$842_gate ($sdff): { \weight_candidate_gate [15:13] \weight_candidate_gate [10] \weight_candidate_gate [7:6] \weight_candidate_gate [3:2] } -> { \weight_candidate [15:13] \weight_candidate [10] \weight_candidate [7:6] \weight_candidate [3:2] }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:92$sub$474_gate ($sub): { \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate 3'000 } -> { \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q 3'000 }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:92$sub$472_gate ($sub): { \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate 6'000000 } -> { \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q 6'000000 }
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:92$sub$470_gate ($sub): { \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate 7'0000000 } -> { \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q 7'0000000 }
+Changing input A of cell $formal/sources/stdp_synapse_opt.v:92$sub$470_gate ($sub): { \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate [23] \pre_trace_q_gate 12'000000000000 } -> { \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q 12'000000000000 }
+Changing input A of cell $formal/sources/stdp_synapse_opt.v:232$gt$457_gate ($gt): \weight_candidate_gate -> \weight_candidate
+Changing input A of cell $formal/sources/stdp_synapse_opt.v:228$lt$455_gate ($lt): \weight_candidate_gate -> \weight_candidate
+Changing input B of cell $formal/sources/stdp_synapse_opt.v:323$sub$448_gate ($sub): { \depression_q_gate [15] \depression_q_gate [15] \depression_q_gate } -> { \depression_q [15] \depression_q [15] \depression_q }
+Changing input A of cell $procmux$766_gold ($mux): \weight_candidate_gold [15:0] -> \weight_candidate [15:0]
+Changing input A of cell $formal/sources/stdp_synapse.v:50$add$428_gold ($add): { \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold } -> { \post_trace_decayed_q [23] \post_trace_decayed_q }
+Changing input A of cell $formal/sources/stdp_synapse.v:50$add$417_gold ($add): { \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold } -> { \pre_trace_decayed_q [23] \pre_trace_decayed_q }
+Changing input B of cell $formal/sources/stdp_synapse.v:146$mul$398_gold ($mul): { \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold [23] \post_trace_decayed_q_gold } -> { \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q [23] \post_trace_decayed_q }
+Changing input B of cell $formal/sources/stdp_synapse.v:146$mul$377_gold ($mul): { \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold [23] \pre_trace_decayed_q_gold } -> { \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q [23] \pre_trace_decayed_q }
+Changing input A of cell $procmux$799_gold ($mux): { \weight_q_gold [15] \weight_q_gold [15] \weight_q_gold } -> { \weight_q [15] \weight_q [15] \weight_q }
+Changing input D of cell $auto$ff.cc:337:slice$853_gold ($sdff): { \weight_candidate_gold [15:13] \weight_candidate_gold [10] \weight_candidate_gold [7:6] \weight_candidate_gold [3:2] } -> { \weight_candidate [15:13] \weight_candidate [10] \weight_candidate [7:6] \weight_candidate [3:2] }
+Changing input A of cell $formal/sources/stdp_synapse.v:92$mul$356_gold ($mul): { \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold [23] \post_trace_q_gold } -> { \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q [23] \post_trace_q }
+Changing input A of cell $formal/sources/stdp_synapse.v:92$mul$335_gold ($mul): { \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold [23] \pre_trace_q_gold } -> { \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q [23] \pre_trace_q }
+Changing input A of cell $formal/sources/stdp_synapse.v:191$gt$325_gold ($gt): \weight_candidate_gold -> \weight_candidate
+Changing input A of cell $formal/sources/stdp_synapse.v:187$lt$323_gold ($lt): \weight_candidate_gold -> \weight_candidate
+Changing input B of cell $formal/sources/stdp_synapse.v:298$sub$316_gold ($sub): { \depression_q_gold [15] \depression_q_gold [15] \depression_q_gold } -> { \depression_q [15] \depression_q [15] \depression_q }
+Changing input B of cell $formal/sources/stdp_synapse.v:289$add$315_gold ($add): { \potentiation_q_gold [15] \potentiation_q_gold [15] \potentiation_q_gold } -> { \potentiation_q [15] \potentiation_q [15] \potentiation_q }
+Changing input A of cell $formal/sources/stdp_synapse.v:289$add$315_gold ($add): { \weight_q_gold [15] \weight_q_gold [15] \weight_q_gold } -> { \weight_q [15] \weight_q [15] \weight_q }
+
+9. Executing PREP pass.
+
+9.1. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+9.1.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\stdp_synapse_opt'.
+Removing unused module `\stdp_synapse'.
+Removed 2 unused modules.
+
+9.2. Executing PROC pass (convert processes to netlists).
+
+9.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+9.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+9.2.4. Executing PROC_INIT pass (extract init attributes).
+
+9.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+9.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+9.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+9.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+9.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+9.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+9.3. Executing FUTURE pass.
+
+9.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+9.5. Executing CHECK pass (checking for obvious problems).
+Checking module equiv...
+Found and reported 0 problems.
+
+9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+Removed 48 unused cells and 2 unused wires.
+<suppressed ~50 debug messages>
+
+9.7. Executing OPT pass (performing simple optimizations).
+
+9.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+9.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 323 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Computing hashes of 319 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Computing hashes of 317 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+9.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \equiv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+9.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \equiv.
+Performed a total of 0 changes.
+
+9.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 317 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Computing hashes of 313 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Computing hashes of 309 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Computing hashes of 304 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Computing hashes of 300 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Computing hashes of 298 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
+
+9.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+Removed 0 unused cells and 22 unused wires.
+<suppressed ~1 debug messages>
+
+9.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+9.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \equiv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~60 debug messages>
+
+9.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \equiv.
+Performed a total of 0 changes.
+
+9.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 298 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Removed a total of 0 cells.
+
+9.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+9.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+9.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+9.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 24 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:164$lt$409_gold ($lt).
+Removed top 24 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:160$gt$407_gold ($gt).
+Removed top 12 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse.v:156$neg$406_gold ($neg).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:156$add$404_gold ($add).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:151$add$401_gold ($add).
+Removed top 31 bits (of 32) from port B of cell equiv.$formal/sources/stdp_synapse.v:148$ge$399_gold ($ge).
+Removed top 32 bits (of 39) from port A of cell equiv.$formal/sources/stdp_synapse.v:146$mul$398_gold ($mul).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:146$mul$398_gold ($mul).
+Removed top 8 bits (of 39) from port Y of cell equiv.$formal/sources/stdp_synapse.v:146$mul$398_gold ($mul).
+Removed top 24 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:164$lt$388_gold ($lt).
+Removed top 24 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:160$gt$386_gold ($gt).
+Removed top 12 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse.v:156$neg$385_gold ($neg).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:156$add$383_gold ($add).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:151$add$380_gold ($add).
+Removed top 31 bits (of 32) from port B of cell equiv.$formal/sources/stdp_synapse.v:148$ge$378_gold ($ge).
+Converting cell equiv.$formal/sources/stdp_synapse.v:146$mul$377_gold ($mul) from unsigned to signed.
+Removed top 31 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse.v:146$mul$377_gold ($mul).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:146$mul$377_gold ($mul).
+Removed top 7 bits (of 40) from port Y of cell equiv.$formal/sources/stdp_synapse.v:146$mul$377_gold ($mul).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:111$lt$367_gold ($lt).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:107$gt$365_gold ($gt).
+Removed top 12 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse.v:103$neg$364_gold ($neg).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:103$add$362_gold ($add).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:98$add$359_gold ($add).
+Removed top 31 bits (of 32) from port B of cell equiv.$formal/sources/stdp_synapse.v:95$ge$357_gold ($ge).
+Removed top 16 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse.v:92$mul$356_gold ($mul).
+Removed top 27 bits (of 37) from port B of cell equiv.$formal/sources/stdp_synapse.v:92$mul$356_gold ($mul).
+Removed top 3 bits (of 37) from port Y of cell equiv.$formal/sources/stdp_synapse.v:92$mul$356_gold ($mul).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:111$lt$346_gold ($lt).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:107$gt$344_gold ($gt).
+Removed top 12 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse.v:103$neg$343_gold ($neg).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:103$add$341_gold ($add).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse.v:98$add$338_gold ($add).
+Removed top 31 bits (of 32) from port B of cell equiv.$formal/sources/stdp_synapse.v:95$ge$336_gold ($ge).
+Removed top 16 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse.v:92$mul$335_gold ($mul).
+Removed top 27 bits (of 37) from port B of cell equiv.$formal/sources/stdp_synapse.v:92$mul$335_gold ($mul).
+Removed top 3 bits (of 37) from port Y of cell equiv.$formal/sources/stdp_synapse.v:92$mul$335_gold ($mul).
+Removed top 1 bits (of 25) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:51$lt$595_gate ($lt).
+Removed top 1 bits (of 25) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:47$gt$593_gate ($gt).
+Converting cell equiv.$formal/sources/stdp_synapse_opt.v:45$add$592_gate ($add) from unsigned to signed.
+Removed top 1 bits (of 25) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:45$add$592_gate ($add).
+Removed top 1 bits (of 25) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:45$add$592_gate ($add).
+Removed top 11 bits (of 24) from mux cell equiv.$formal/sources/stdp_synapse_opt.v:296$ternary$591_gate ($mux).
+Removed top 1 bits (of 25) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:51$lt$583_gate ($lt).
+Removed top 1 bits (of 25) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:47$gt$581_gate ($gt).
+Converting cell equiv.$formal/sources/stdp_synapse_opt.v:45$add$580_gate ($add) from unsigned to signed.
+Removed top 1 bits (of 25) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:45$add$580_gate ($add).
+Removed top 1 bits (of 25) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:45$add$580_gate ($add).
+Removed top 11 bits (of 24) from mux cell equiv.$formal/sources/stdp_synapse_opt.v:289$ternary$579_gate ($mux).
+Removed top 24 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:205$lt$571_gate ($lt).
+Removed top 24 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:201$gt$569_gate ($gt).
+Removed top 12 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:198$neg$568_gate ($neg).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:198$add$566_gate ($add).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:193$add$563_gate ($add).
+Removed top 31 bits (of 32) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:190$ge$561_gate ($ge).
+Removed top 15 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:174$add$560_gate ($add).
+Removed top 14 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:174$add$558_gate ($add).
+Converting cell equiv.$formal/sources/stdp_synapse_opt.v:174$add$556_gate ($add) from unsigned to signed.
+Removed top 10 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:174$add$556_gate ($add).
+Removed top 11 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:174$add$556_gate ($add).
+Removed top 9 bits (of 40) from port Y of cell equiv.$formal/sources/stdp_synapse_opt.v:174$add$556_gate ($add).
+Removed top 1 bits (of 24) from mux cell equiv.$procmux$613_gate ($mux).
+Removed top 24 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:205$lt$542_gate ($lt).
+Removed top 24 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:201$gt$540_gate ($gt).
+Removed top 12 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:198$neg$539_gate ($neg).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:198$add$537_gate ($add).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:193$add$534_gate ($add).
+Removed top 31 bits (of 32) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:190$ge$532_gate ($ge).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:162$add$531_gate ($add).
+Removed top 14 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:162$add$530_gate ($add).
+Removed top 13 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:162$add$528_gate ($add).
+Converting cell equiv.$formal/sources/stdp_synapse_opt.v:162$add$526_gate ($add) from unsigned to signed.
+Removed top 9 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:162$add$526_gate ($add).
+Removed top 10 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:162$add$526_gate ($add).
+Removed top 8 bits (of 40) from port Y of cell equiv.$formal/sources/stdp_synapse_opt.v:162$add$526_gate ($add).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:123$lt$513_gate ($lt).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:119$gt$511_gate ($gt).
+Removed top 12 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:116$neg$510_gate ($neg).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:116$add$508_gate ($add).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:111$add$505_gate ($add).
+Removed top 31 bits (of 32) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:108$ge$503_gate ($ge).
+Removed top 13 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$502_gate ($sub).
+Removed top 10 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$500_gate ($sub).
+Converting cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$498_gate ($sub) from unsigned to signed.
+Removed top 4 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$498_gate ($sub).
+Removed top 9 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$498_gate ($sub).
+Removed top 3 bits (of 40) from port Y of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$498_gate ($sub).
+Removed top 4 bits (of 16) from mux cell equiv.$procmux$673_gate ($mux).
+Removed top 1 bits (of 24) from mux cell equiv.$procmux$604_gate ($mux).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:123$lt$485_gate ($lt).
+Removed top 16 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:119$gt$483_gate ($gt).
+Removed top 12 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:116$neg$482_gate ($neg).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:116$add$480_gate ($add).
+Removed top 27 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:111$add$477_gate ($add).
+Removed top 31 bits (of 32) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:108$ge$475_gate ($ge).
+Removed top 13 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$474_gate ($sub).
+Removed top 10 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$472_gate ($sub).
+Converting cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$470_gate ($sub) from unsigned to signed.
+Removed top 4 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$470_gate ($sub).
+Removed top 9 bits (of 40) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$470_gate ($sub).
+Removed top 3 bits (of 40) from port Y of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$470_gate ($sub).
+Removed top 2 bits (of 16) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:232$gt$457_gate ($gt).
+Removed top 15 bits (of 16) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:228$lt$455_gate ($lt).
+Converting cell equiv.$formal/sources/stdp_synapse_opt.v:315$add$447_gate ($add) from unsigned to signed.
+Removed top 2 bits (of 18) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:315$add$447_gate ($add).
+Removed top 2 bits (of 18) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:315$add$447_gate ($add).
+Removed top 1 bits (of 18) from port Y of cell equiv.$formal/sources/stdp_synapse_opt.v:315$add$447_gate ($add).
+Removed top 10 bits (of 24) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:45$add$592_gate ($add).
+Removed top 10 bits (of 24) from port B of cell equiv.$formal/sources/stdp_synapse_opt.v:45$add$580_gate ($add).
+Removed top 9 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:174$add$558_gate ($add).
+Removed top 8 bits (of 40) from port Y of cell equiv.$formal/sources/stdp_synapse_opt.v:174$add$558_gate ($add).
+Removed top 8 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:162$add$528_gate ($add).
+Removed top 7 bits (of 40) from port Y of cell equiv.$formal/sources/stdp_synapse_opt.v:162$add$528_gate ($add).
+Removed top 3 bits (of 16) from mux cell equiv.$procmux$664_gate ($mux).
+Removed top 3 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$500_gate ($sub).
+Removed top 2 bits (of 40) from port Y of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$500_gate ($sub).
+Removed top 3 bits (of 40) from port A of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$472_gate ($sub).
+Removed top 2 bits (of 40) from port Y of cell equiv.$formal/sources/stdp_synapse_opt.v:92$sub$472_gate ($sub).
+Removed top 1 bits (of 24) from wire equiv.sat_add_trace$func$formal/sources/stdp_synapse_opt.v:294$438.$result_gate.
+Removed top 1 bits (of 24) from wire equiv.sat_add_trace$func$formal/sources/stdp_synapse_opt.v:287$437.$result_gate.
+Removed top 1 bits (of 24) from wire equiv.next_post_trace_q_gate.
+Removed top 1 bits (of 24) from wire equiv.next_pre_trace_q_gate.
+Removed top 3 bits (of 16) from wire equiv.$3\clip_weight$func$formal/sources/stdp_synapse.v:330$305.$result[15:0]$326_gold.
+Removed top 4 bits (of 16) from wire equiv.$2\clip_weight$func$formal/sources/stdp_synapse.v:330$305.$result[15:0]$324_gold.
+Removed top 1 bits (of 24) from wire equiv.sat_add_trace$func$formal/sources/stdp_synapse.v:267$304.$result_gold.
+Removed top 1 bits (of 24) from wire equiv.sat_add_trace$func$formal/sources/stdp_synapse.v:260$303.$result_gold.
+Removed top 1 bits (of 24) from wire equiv.next_post_trace_q_gold.
+Removed top 1 bits (of 24) from wire equiv.next_pre_trace_q_gold.
+Removed top 11 bits (of 24) from wire equiv.post_event_q_gold.
+Removed top 11 bits (of 24) from wire equiv.pre_event_q_gold.
+
+9.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+9.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+9.11. Executing OPT pass (performing simple optimizations).
+
+9.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+9.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 298 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Removed a total of 0 cells.
+
+9.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+9.11.4. Finished fast OPT passes.
+
+9.12. Executing SORT pass.
+
+9.13. Printing statistics.
+
+=== equiv ===
+
+        +----------Local Count, excluding submodules.
+        |
+      203 wires
+     5032 wire bits
+       94 public wires
+     2380 public wire bits
+        7 ports
+       68 port bits
+      298 cells
+       26   $add
+      162   $equiv
+        8   $ge
+       11   $gt
+       11   $lt
+        4   $mul
+       34   $mux
+       16   $neg
+        1   $not
+        4   $reduce_or
+       14   $sdff
+        7   $sub
+
+9.14. Executing CHECK pass (checking for obvious problems).
+Checking module equiv...
+Found and reported 0 problems.
+
+10. Executing EQUIV_SIMPLE pass.
+Found 144 unproven $equiv cells (7 groups) in equiv:
+ Grouping SAT models for \weight_q:
+  Trying to prove $equiv for \weight_q [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \weight_q [15]:
+ezsat
+    success!
+ Grouping SAT models for \pre_trace_q:
+  Trying to prove $equiv for \pre_trace_q [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_q [23]:
+ezsat
+    success!
+ Grouping SAT models for \post_trace_q:
+  Trying to prove $equiv for \post_trace_q [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_q [23]:
+ezsat
+    success!
+ Grouping SAT models for \pre_trace_decayed_q:
+  Trying to prove $equiv for \pre_trace_decayed_q [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \pre_trace_decayed_q [23]:
+ezsat
+    success!
+ Grouping SAT models for \post_trace_decayed_q:
+  Trying to prove $equiv for \post_trace_decayed_q [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \post_trace_decayed_q [23]:
+ezsat
+    success!
+ Grouping SAT models for \potentiation_q:
+  Trying to prove $equiv for \potentiation_q [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \potentiation_q [15]:
+ezsat
+    success!
+ Grouping SAT models for \depression_q:
+  Trying to prove $equiv for \depression_q [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \depression_q [15]:
+ezsat
+    success!
+Proved 144 previously unproven $equiv cells.
+
+11. Executing EQUIV_INDUCT pass.
+No selected unproven $equiv cells found in equiv.
+Proved 0 previously unproven $equiv cells.
+
+12. Executing EQUIV_STATUS pass.
+Found 162 $equiv cells in equiv:
+  Of those cells 162 are proven and 0 are unproven.
+  Equivalence successfully proven!
+
+End of script. Logfile hash: d30150fa85
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 2% 12x opt_expr (0 sec), 2% 11x opt_clean (0 sec), ...

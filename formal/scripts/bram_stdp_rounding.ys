@@ -1,0 +1,9 @@
+read_verilog -formal formal/sources/stdp_shared_engine_bram.v formal/sources/stdp_shared_engine_bram_arithopt.v
+proc
+memory
+opt
+equiv_make stdp_shared_engine_bram stdp_shared_engine_bram_arithopt equiv
+prep -top equiv
+equiv_simple -seq 1
+equiv_induct -seq 8
+equiv_status -assert
