@@ -1,0 +1,6 @@
+read_verilog -sv build/lif_neuron_ce_satopt.v build/stdp_shared_engine_bram_arithopt.v build/neurocore_shared_bram_fullopt.v build/neurocore_shared_bram_fullopt_top.v
+chparam -set N 16 neurocore_shared_bram_fullopt_top
+hierarchy -check -top neurocore_shared_bram_fullopt_top
+synth_ice40 -device hx -top neurocore_shared_bram_fullopt_top -json build/fullopt_scale/n16.json
+check
+stat

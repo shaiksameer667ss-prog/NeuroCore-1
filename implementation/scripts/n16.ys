@@ -1,0 +1,6 @@
+read_verilog -sv implementation/sources/optimized/lif_neuron_ce_satopt.v implementation/sources/optimized/stdp_shared_engine_bram_arithopt.v implementation/sources/optimized/neurocore_shared_bram_fullopt.v implementation/sources/optimized/neurocore_shared_bram_fullopt_top.v
+chparam -set N 16 neurocore_shared_bram_fullopt_top
+hierarchy -check -top neurocore_shared_bram_fullopt_top
+synth_ice40 -device hx -top neurocore_shared_bram_fullopt_top -json implementation/reproduced/n16/synth.json
+check
+stat
