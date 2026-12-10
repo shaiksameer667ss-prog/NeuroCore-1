@@ -5,13 +5,13 @@ $Yosys = (Get-Command yosys.exe -ErrorAction Stop).Source
 $Nextpnr = (Get-Command nextpnr-ice40.exe -ErrorAction Stop).Source
 $Iverilog = (Get-Command iverilog.exe -ErrorAction Stop).Source
 $Vvp = (Get-Command vvp.exe -ErrorAction Stop).Source
-$RTL = @(Get-ChildItem "implementation/sources/rtl" -Filter "*.v" | ForEach-Object { $_.FullName })
+$RTL = @(Get-ChildItem "implementation/reproduction_sources/rtl" -Filter "*.v" | ForEach-Object { $_.FullName })
 $Opt = @(
-    (Join-Path $Root "implementation/sources/optimized/lif_neuron_ce_satopt.v"),
-    (Join-Path $Root "implementation/sources/optimized/neurocore_shared_parallel_ref_opt.v"),
-    (Join-Path $Root "implementation/sources/optimized/stdp_shared_engine_bram_arithopt.v"),
-    (Join-Path $Root "implementation/sources/optimized/neurocore_shared_bram_fullopt.v"),
-    (Join-Path $Root "implementation/sources/optimized/neurocore_shared_bram_fullopt_tb.v")
+    (Join-Path $Root "implementation/reproduction_sources/optimized/lif_neuron_ce_satopt.v"),
+    (Join-Path $Root "implementation/reproduction_sources/optimized/neurocore_shared_parallel_ref_opt.v"),
+    (Join-Path $Root "implementation/reproduction_sources/optimized/stdp_shared_engine_bram_arithopt.v"),
+    (Join-Path $Root "implementation/reproduction_sources/optimized/neurocore_shared_bram_fullopt.v"),
+    (Join-Path $Root "implementation/reproduction_sources/optimized/neurocore_shared_bram_fullopt_tb.v")
 )
 $Summary = @("NeuroCore implementation reproduction", "Device: iCE40 HX8K CT256", "Clock constraint: 12 MHz", "")
 foreach ($n in 8,16,32) {
@@ -21,7 +21,7 @@ foreach ($n in 8,16,32) {
     $CompileErr = "$Dir/iverilog.err"
     $SimOut = "$Dir/simulation.out"
     $SimErr = "$Dir/simulation.err"
-    $ArgsList = @("-g2012", " -PN=$n", "-s", "neurocore_shared_bram_fullopt_tb", "-o", $VvpFile) + $RTL + $Opt
+    $ArgsList = @("-g2012", "-Pneurocore_shared_bram_fullopt_tb.N=$n", "-s", "neurocore_shared_bram_fullopt_tb", "-o", $VvpFile) + $RTL + $Opt
     $P = Start-Process -FilePath $Iverilog -ArgumentList $ArgsList -WorkingDirectory $Root -Wait -PassThru -NoNewWindow -RedirectStandardOutput $CompileOut -RedirectStandardError $CompileErr
     if ($P.ExitCode -ne 0) { throw "Icarus compile failed at N=$n" }
     $P = Start-Process -FilePath $Vvp -ArgumentList @($VvpFile) -WorkingDirectory $Root -Wait -PassThru -NoNewWindow -RedirectStandardOutput $SimOut -RedirectStandardError $SimErr

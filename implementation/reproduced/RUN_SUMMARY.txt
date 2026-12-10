@@ -1,0 +1,9 @@
+NeuroCore implementation reproduction
+Device: iCE40 HX8K CT256
+Clock constraint: 12 MHz
+
+N=8 differential simulation: PASS (32 logical steps, zero errors)
+N=16 differential simulation: PASS (32 logical steps, zero errors)
+N=32 differential simulation: PASS (32 logical steps, zero errors)
+N=8 synthesis: PASS; nextpnr: PASS; LC=4182/7680; final reported Fmax=26.37 MHz
+N=16 synthesis: PASS; nextpnr: PASS; LC=7478/7680; final reported Fmax=25.82 MHz
